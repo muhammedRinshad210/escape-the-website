@@ -5,6 +5,7 @@
   const key = 'escape_orbit_1';
   const $ = s => document.querySelector(s);
   const main = $('main'), dialog = $('dialog');
+  const homeIntro = $('#home-intro').outerHTML;
   const sounds = window.audioManager;
   const scenes = ['solar','flora','echo','drift','gate'];
   const colors = ['#ffaf58','#75ffb6','#ff92ec','#70edff','#ffdd72'];
@@ -94,14 +95,12 @@
     return `<h1 aria-label="${label}">${OrbitArt.word(a,false)}${OrbitArt.word(b,true)}</h1>`;
   }
   function home() {
-    screen('home','home',`<section class="intro">
-      <p class="eyebrow"><i></i> A space escape game</p>
-      ${logo('ESCAPE','THE WEBSITE','Escape the Website')}
-      <p class="hook">You're trapped inside a website.<br>Five worlds stand between you and home.</p>
-      <div class="actions">${button('start',run?(run.room===5?'View escape':'Continue'):'Start game','play','primary')}
-      ${button('help','How to play','help')}</div>
-      ${run?`<p class="saved">${run.room} / 5 worlds cleared &nbsp; · &nbsp; ${clock()}</p>`:''}
-    </section>`);
+    screen('home','home',homeIntro);
+    $('#home-intro h1').innerHTML=OrbitArt.word('ESCAPE',false)+OrbitArt.word('THE WEBSITE',true);
+    $('#home-intro h1').setAttribute('aria-label','Escape the Website');
+    $('#home-actions').innerHTML=button('start',run?(run.room===5?'View escape':'Continue'):'Start game','play','primary')
+      +button('help','How to play','help');
+    if(run)$('#home-intro').insertAdjacentHTML('beforeend',`<p class="saved">${run.room} / 5 worlds cleared &nbsp; · &nbsp; ${clock()}</p>`);
   }
   function map() {
     if(run.room===5)return finale();

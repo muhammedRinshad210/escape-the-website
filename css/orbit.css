@@ -35,6 +35,8 @@ h1 { margin:4.5% 0 5%; filter:drop-shadow(0 5px 0 #160d31); }
 h1 svg { display:block; width:100%; margin-bottom:2%; }
 .hook { font-size:clamp(1rem,1.5vw,1.3rem); line-height:1.55; color:#fff7ff; text-shadow:0 1px 6px #100721,0 0 20px #0a0527; }
 .actions { display:flex; justify-content:center; gap:12px; align-items:center; }
+.guide-link { display:inline-block; margin-top:10px; padding:10px 0; color:#fff7ed; text-underline-offset:.2em; text-shadow:0 1px 4px #08091b,0 0 14px #08091b; }
+.guide-link:focus-visible { outline:2px solid white; outline-offset:4px; }
 .intro .actions { margin-top:6%; justify-content:flex-start; flex-wrap:wrap; }
 .intro button { min-height:56px; font-size:1.05rem; padding:0 clamp(16px,2.3vw,38px); }
 .saved,#shared { margin-top:18px; color:white; text-shadow:0 1px 4px black; overflow-wrap:anywhere; }
