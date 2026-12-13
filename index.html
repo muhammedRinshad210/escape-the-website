@@ -27,9 +27,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ESCAPE THE WEBSITE — An Interactive Web Escape Game</title>
   <meta name="description"
-    content="Explore five hand-drawn storybook rooms — Bedroom, Library, Dark Room, Workshop, and Final Door — gather diary pages, solve puzzles, and escape the website.">
+    content="Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#181310">
+  <meta name="theme-color" content="#09091c">
   <meta name="google-site-verification" content="IHLIzwNtl0F5s1oQw2sBVoUtSdA8Ous8xC7bWpfHl-s" />
 
   <!-- Canonical URL (Official production host: Render) -->
@@ -45,22 +45,22 @@
   <meta property="og:site_name" content="ESCAPE THE WEBSITE">
   <meta property="og:title" content="ESCAPE THE WEBSITE — An Interactive Web Escape Game">
   <meta property="og:description"
-    content="Explore five hand-drawn storybook rooms — Bedroom, Library, Dark Room, Workshop, and Final Door — gather diary pages, solve puzzles, and escape the website.">
+    content="Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.">
   <meta property="og:url" content="https://escape-the-website.onrender.com/">
   <meta property="og:image" content="https://escape-the-website.onrender.com/assets/images/og-preview.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="en_US">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ESCAPE THE WEBSITE - Storybook Interactive Escape Game Preview">
+  <meta property="og:image:alt" content="ESCAPE THE WEBSITE - Interactive Escape Game Preview">
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ESCAPE THE WEBSITE — An Interactive Web Escape Game">
   <meta name="twitter:description"
-    content="Explore five hand-drawn storybook rooms — Bedroom, Library, Dark Room, Workshop, and Final Door — gather diary pages, solve puzzles, and escape the website.">
+    content="Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.">
   <meta name="twitter:image" content="https://escape-the-website.onrender.com/assets/images/og-preview.png">
-  <meta name="twitter:image:alt" content="ESCAPE THE WEBSITE - Storybook Interactive Escape Game Preview">
+  <meta name="twitter:image:alt" content="ESCAPE THE WEBSITE - Interactive Escape Game Preview">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -70,358 +70,36 @@
     "@id": "https://escape-the-website.onrender.com/#website",
     "name": "ESCAPE THE WEBSITE",
     "url": "https://escape-the-website.onrender.com/",
-    "description": "Explore five hand-drawn storybook rooms — Bedroom, Library, Dark Room, Workshop, and Final Door — gather diary pages, solve puzzles, and escape the website.",
+    "description": "Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.",
     "inLanguage": "en"
   }
   </script>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- v4 Stylesheets -->
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/hud.css">
-  <link rel="stylesheet" href="css/rooms.css">
+  <link rel="stylesheet" href="css/orbit.css">
 </head>
-
 <body>
-
-  <!-- Storybook Cover Screen -->
-  <section id="cover-screen" class="cover-screen" aria-label="Book Cover">
-    <div class="cover-backdrop-layer" aria-hidden="true">
-      <img src="assets/images/cover-backdrop.svg" alt="" class="cover-backdrop-img" width="1600" height="900">
-      <div class="cover-backdrop-scrim"></div>
-      <div class="cover-particles">
-        <span class="cover-particle p1"></span>
-        <span class="cover-particle p2"></span>
-        <span class="cover-particle p3"></span>
-        <span class="cover-particle p4"></span>
-        <span class="cover-particle p5"></span>
-        <span class="cover-particle p6"></span>
-        <span class="cover-particle p7"></span>
-        <span class="cover-particle p8"></span>
-      </div>
-    </div>
-    <div class="cover-stage-slot">
-      <div id="cover-book-card" class="cover-book-card">
-        <div class="cover-visual-col">
-          <div class="cover-book-wrap">
-            <span class="cover-keyhole-aura" aria-hidden="true"></span>
-            <img src="assets/images/cover-book.svg" alt="Closed storybook" class="cover-book-art" width="176" height="210">
-          </div>
-        </div>
-        <div class="cover-info-col">
-          <h1 class="cover-title">Escape the Website</h1>
-          <p class="cover-hook">You opened the wrong page. Now find your way out.</p>
-          <p class="cover-meta">5 rooms &middot; 5 diary pages &middot; Can you get out?</p>
-          <button type="button" id="btn-cover-start" class="btn-primary-story cover-start-btn">Start</button>
-          <p id="cover-loading" class="cover-loading hidden" role="status">Opening book...</p>
-          <a href="#cover-about" id="cover-about-link" class="cover-about-link">About / How to play</a>
-        </div>
-      </div>
-    </div>
-
-    <article id="cover-about" class="cover-about-card" aria-labelledby="about-heading">
-      <h2 id="about-heading" class="about-heading">About / How to play</h2>
-      <p class="about-copy">
-        Escape the Website is a five-chapter storybook escape game set inside a hidden house
-        within an old website. Travel through the Bedroom, Library, Dark Room, Workshop, and
-        Final Door to collect missing diary pages and find your way back outside.
-      </p>
-      <h3 class="about-subheading">How to Play</h3>
-      <ul class="about-steps">
-        <li>Tap or click objects around each room to inspect clues and collect items.</li>
-        <li>Select an item from your bag—or drag it—and tap a spot to use or combine it.</li>
-        <li>Need a nudge? Tap Hint to summon the firefly guide, and your progress saves automatically.</li>
-      </ul>
-      <div class="about-actions">
-        <button type="button" id="btn-about-start" class="btn-primary-story">Start Game</button>
-        <a href="#cover-book-card" class="btn-ghost-story">Back to Cover</a>
-      </div>
-    </article>
-  </section>
-
-  <!-- Full-Screen App Shell -->
-  <div id="app-shell" class="app-shell hidden" aria-hidden="true">
-
-    <!-- Top Bar: Room Number, One-Line Mission, Mute, Pause/Restart -->
-    <header class="top-bar">
-      <div class="top-bar-left">
-        <span id="hud-room-number" class="room-pill">ROOM 1</span>
-        <p id="hud-mission" class="mission-line">Find the key to the door.</p>
-      </div>
-      <div class="top-bar-actions">
-        <button type="button" id="btn-mute" class="icon-btn" aria-label="Mute sound" aria-pressed="false"
-          title="Toggle sound">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path id="icon-sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"></path>
-            <line id="icon-sound-mute" x1="22" y1="9" x2="16" y2="15" class="hidden"></line>
-          </svg>
-        </button>
-        <button type="button" id="btn-pause" class="icon-btn" aria-label="Pause or restart" title="Pause / Restart">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" aria-hidden="true">
-            <line x1="9" y1="6" x2="9" y2="18"></line>
-            <line x1="15" y1="6" x2="15" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Middle: Fixed-Ratio Scene Scaled to Fit -->
-    <main class="stage-area">
-      <div class="stage-viewport" id="stage-viewport">
-        <div class="scene-frame" id="scene-frame">
-          <div id="scene-wing-backdrop" class="scene-wing-backdrop" aria-hidden="true"></div>
-          <div id="scene-play-core" class="scene-play-core">
-            <div id="scene-art" class="scene-art" aria-hidden="true"></div>
-            <div id="scene-hotspots" class="scene-hotspots" role="region" aria-label="Room objects"></div>
-
-            <!-- Original Firefly Character (for 3-level hints) -->
-            <div id="firefly" class="firefly hidden" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-                <circle cx="24" cy="27" r="16" fill="rgba(255, 210, 90, 0.25)" />
-                <ellipse cx="17" cy="18" rx="6" ry="9" transform="rotate(-24 17 18)" fill="#f7eed3" fill-opacity="0.82" />
-                <ellipse cx="31" cy="18" rx="6" ry="9" transform="rotate(24 31 18)" fill="#f7eed3" fill-opacity="0.82" />
-                <ellipse cx="24" cy="28" rx="6" ry="8" fill="#ffd15c" />
-                <circle cx="24" cy="19" r="5" fill="#3a2d24" />
-                <circle cx="22.3" cy="18.2" r="1.1" fill="#fff7e2" />
-                <circle cx="25.7" cy="18.2" r="1.1" fill="#fff7e2" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Room 3 Dark Room Torch Mask (covers entire scene frame) -->
-          <div id="darkroom-mask" class="darkroom-mask hidden" aria-hidden="true"></div>
-
-          <!-- Room 1 Special Reaction: Cat Leap + Paws + 3 Claw Marks -->
-          <button type="button" id="cat-reaction-layer" class="cat-reaction-layer hidden" aria-label="Dismiss cat">
-            <img id="cat-leap-img" class="cat-leap-img" data-room="room1" data-src="assets/images/room1/cat-leaping.svg"
-              alt="">
-            <img id="cat-paws-img" class="cat-paws-img" data-room="room1" data-src="assets/images/room1/cat-paws.svg"
-              alt="">
-            <svg id="cat-claw-marks" class="cat-claw-marks" viewBox="0 0 200 200" aria-hidden="true">
-              <path d="M46 42 Q84 96 116 154" stroke="#f5ebd6" stroke-width="6" stroke-linecap="round" />
-              <path d="M84 34 Q118 92 146 150" stroke="#f5ebd6" stroke-width="7" stroke-linecap="round" />
-              <path d="M122 44 Q150 96 174 146" stroke="#f5ebd6" stroke-width="6" stroke-linecap="round" />
-            </svg>
-          </button>
-
-          <!-- Room 1 Special Reaction: Clothes Pile Wipe Overlay -->
-          <button type="button" id="clothes-reaction-layer" class="clothes-reaction-layer hidden"
-            aria-label="Wipe or tap to clear clothes">
-            <div class="clothes-cover-stack">
-              <img data-room="room1" data-src="assets/images/room1/clothes-pile.svg" alt="" class="clothes-cover-img">
-              <img data-room="room1" data-src="assets/images/room1/clothes-pile.svg" alt=""
-                class="clothes-cover-img clothes-cover-top">
-            </div>
-            <span id="clothes-wipe-prompt" class="wrong-reaction-pill">Wipe or tap to clear!</span>
-          </button>
-
-          <!-- Room 2 Special Reaction (a): Books Tumble Toward Screen -->
-          <button type="button" id="books-tumble-layer" class="books-tumble-layer hidden"
-            aria-label="Dismiss tumbling books">
-            <img class="tumble-book tumble-b1" data-room="room2" data-src="assets/images/room2/book-seed.svg" alt="">
-            <img class="tumble-book tumble-b2" data-room="room2" data-src="assets/images/room2/book-sapling.svg" alt="">
-            <img class="tumble-book tumble-b3" data-room="room2" data-src="assets/images/room2/book-tree.svg" alt="">
-            <img class="tumble-book tumble-b4" data-room="room2" data-src="assets/images/room2/book-fruit.svg" alt="">
-          </button>
-
-          <!-- Room 2 Special Reaction (b): Owl With Glasses "Shhh!" -->
-          <button type="button" id="owl-reaction-layer" class="owl-reaction-layer hidden" aria-label="Dismiss owl">
-            <img id="owl-pop-img" class="owl-pop-img" data-room="room2" data-src="assets/images/room2/owl-glasses.svg"
-              alt="">
-            <span class="owl-shhh-bubble">Shhh!</span>
-          </button>
-
-          <!-- Room 3 Special Reaction (a): Bedsheet on Broom "Ghost" -->
-          <button type="button" id="ghost-reaction-layer" class="ghost-reaction-layer hidden"
-            aria-label="Dismiss ghost">
-            <img id="ghost-broom-img" class="ghost-broom-img" data-room="room3"
-              data-src="assets/images/room3/ghost-broom.svg" alt="">
-          </button>
-
-          <!-- Room 3 Special Reaction (b): Lock Sticks Out Cartoon Tongue -->
-          <button type="button" id="lock-tongue-layer" class="lock-tongue-layer hidden" aria-label="Dismiss lock">
-            <img id="lock-tongue-img" class="lock-tongue-img" data-room="room3"
-              data-src="assets/images/room3/lock-tongue.svg" alt="">
-          </button>
-
-          <!-- Room 4 Decoy Gags: Duck Squeak, Spring Boing, Balloon Soot -->
-          <button type="button" id="duck-squeak-layer" class="gag-reaction-layer hidden" aria-label="Dismiss duck">
-            <img id="duck-gag-img" class="gag-pop-img" data-room="room4" data-src="assets/images/room4/duck.svg" alt="">
-            <span class="owl-shhh-bubble">SQUEAK!</span>
-          </button>
-
-          <button type="button" id="spring-boing-layer" class="gag-reaction-layer hidden" aria-label="Dismiss spring">
-            <img id="spring-gag-img" class="gag-pop-img" data-room="room4" data-src="assets/images/room4/spring.svg"
-              alt="">
-          </button>
-
-          <button type="button" id="balloon-soot-layer" class="balloon-soot-layer hidden" aria-label="Dismiss soot">
-            <img id="soot-gag-img" class="soot-gag-img" data-room="room4" data-src="assets/images/room4/soot-cloud.svg"
-              alt="">
-          </button>
-
-          <!-- Room 5 Wrong Reactions: Brick Wall & Fake Escape Banner -->
-          <button type="button" id="brick-wall-layer" class="gag-reaction-layer hidden" aria-label="Dismiss brick wall">
-            <img class="brick-wall-img" data-room="room5" data-src="assets/images/room5/brick-wall.svg" alt="">
-            <span class="owl-shhh-bubble">Not that easy!</span>
-          </button>
-
-          <button type="button" id="fake-escape-layer" class="fake-escape-layer hidden"
-            aria-label="Dismiss fake banner">
-            <div id="fake-escape-banner" class="fake-escape-banner">YOU ESCAPED!</div>
-          </button>
-
-          <!-- Generic Tap-to-Skip Wrong Choice Reaction Banner -->
-          <button type="button" id="wrong-reaction-overlay" class="wrong-reaction hidden" aria-label="Dismiss reaction">
-            <span id="wrong-reaction-badge" class="wrong-reaction-pill">Tap to skip</span>
-          </button>
-
-          <!-- Warm Light Doorway Wash (Win Sequence) -->
-          <div id="door-light-wash" class="door-light-wash hidden" aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <!-- Short Speech / Caption Line -->
-      <div class="caption-bar" id="caption-bar" role="status" aria-live="polite">
-        <p id="caption-text" class="caption-text">The door is locked. Someone left a note.</p>
-      </div>
-    </main>
-
-    <!-- Bottom: Inventory Bag + Hint Button -->
-    <footer class="bottom-bar">
-      <div class="inventory-bag" id="inventory-bag" role="list" aria-label="Inventory bag"></div>
-      <button type="button" id="btn-hint" class="hint-btn" aria-label="Show hint">
-        <span class="hint-firefly-dot" aria-hidden="true"></span>
-        <span>Hint</span>
-        <span id="hint-level-badge" class="hint-level-badge">0/3</span>
-      </button>
-    </footer>
-
-  </div>
-
-  <!-- Drag Ghost for Item Dragging -->
-  <div id="drag-ghost" class="drag-ghost hidden" aria-hidden="true"></div>
-
-  <!-- Pause / Restart Modal -->
-  <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
-    <div class="story-modal-card">
-      <h2 id="pause-title" class="modal-heading">Paused</h2>
-      <p class="modal-sub">Take a breath. Your place is saved.</p>
-      <div class="modal-btn-stack">
-        <button type="button" id="btn-resume" class="btn-primary-story">Resume</button>
-        <button type="button" id="btn-restart-room" class="btn-secondary-story">Restart This Room</button>
-        <button type="button" id="btn-restart-all" class="btn-ghost-story">Start Over</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Full-Screen Storybook Page-Turn Transition Veil -->
-  <div id="transition-overlay" class="transition-overlay hidden" aria-hidden="true">
-    <div id="transition-page-card" class="transition-page-card">
-      <span id="transition-chapter" class="transition-chapter">Chapter 2</span>
-      <p id="transition-label" class="transition-label">Turning the page...</p>
-      <span id="loading-pill" class="loading-pill hidden">Loading art...</span>
-    </div>
-  </div>
-
-  <!-- Room 3 Combination Lock Modal -->
-  <div id="codelock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
-    aria-labelledby="codelock-title">
-    <div class="story-modal-card codelock-card">
-      <h2 id="codelock-title" class="modal-heading">Padlock Code</h2>
-      <div id="codelock-display" class="codelock-display" aria-live="polite">_ _ _</div>
-      <div class="codelock-grid" id="codelock-grid">
-        <button type="button" class="codelock-key" data-digit="1">1</button>
-        <button type="button" class="codelock-key" data-digit="2">2</button>
-        <button type="button" class="codelock-key" data-digit="3">3</button>
-        <button type="button" class="codelock-key" data-digit="4">4</button>
-        <button type="button" class="codelock-key" data-digit="5">5</button>
-        <button type="button" class="codelock-key" data-digit="6">6</button>
-        <button type="button" class="codelock-key" data-digit="7">7</button>
-        <button type="button" class="codelock-key" data-digit="8">8</button>
-        <button type="button" class="codelock-key" data-digit="9">9</button>
-        <button type="button" class="codelock-key codelock-clear" data-digit="CLR">Clear</button>
-        <button type="button" class="codelock-key" data-digit="0">0</button>
-        <button type="button" class="codelock-key codelock-ok" data-digit="OK">Open</button>
-      </div>
-      <button type="button" id="btn-codelock-cancel" class="btn-ghost-story codelock-cancel">Close</button>
-    </div>
-  </div>
-
-  <!-- Room Win / Result Card (Never Auto-Skips) -->
-  <div id="win-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
-    <div class="story-modal-card win-card">
-      <div id="win-stars" class="win-stars" aria-label="Room rating"></div>
-      <h2 id="win-title" class="modal-heading">Room 1 Escaped</h2>
-
-      <article class="diary-sheet" aria-label="Diary page">
-        <span id="diary-page-label" class="diary-page-label">Diary Page 1</span>
-        <h3 id="diary-page-title" class="diary-page-title">The Bedroom</h3>
-        <p id="diary-page-body" class="diary-page-body"></p>
-      </article>
-
-      <button type="button" id="btn-next-room" class="btn-primary-story">Next Room</button>
-    </div>
-  </div>
-
-  <!-- Room 5 Diary Reader Modal -->
-  <div id="diary-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
-    aria-labelledby="diary-reader-title">
-    <div class="story-modal-card diary-reader-card">
-      <h2 id="diary-reader-title" class="modal-heading">Collected Diary Pages</h2>
-      <div id="diary-reader-list" class="diary-reader-list"></div>
-      <button type="button" id="btn-diary-close" class="btn-primary-story">Back to Door</button>
-    </div>
-  </div>
-
-  <!-- Final Victory Card ("YOU ESCAPED!") -->
-  <div id="finale-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="finale-title">
-    <div class="story-modal-card win-card finale-card">
-      <p class="intro-kicker">All 5 Rooms Cleared</p>
-      <h2 id="finale-title" class="finale-title">YOU ESCAPED!</h2>
-      <div class="finale-stats">
-        <div class="finale-stat-box">
-          <span class="finale-stat-label">Total Stars</span>
-          <span id="finale-stars" class="finale-stat-val">15 / 15 ★</span>
-        </div>
-        <div class="finale-stat-box">
-          <span class="finale-stat-label">Time</span>
-          <span id="finale-time" class="finale-stat-val">00:00</span>
-        </div>
-      </div>
-      <div class="finale-actions">
-        <button type="button" id="btn-play-again" class="btn-primary-story">Play Again</button>
-        <button type="button" id="btn-share-result" class="btn-secondary-story">Share</button>
-      </div>
-      <p id="share-feedback" class="share-feedback hidden" role="status"></p>
-    </div>
-  </div>
-
-  <!-- GSAP (Graceful fallback if unavailable) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
-  <!-- Reused Modules -->
+  <canvas aria-hidden="true"></canvas>
+  <div class="meteors" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header>
+    <div id="nav"></div>
+    <button id="sound" class="square" data-act="sound" aria-label="Sound"></button>
+  </header>
+  <main tabindex="-1" aria-label="Escape the Website">
+    <h1>Escape the Website</h1>
+    <noscript>Enable JavaScript to start your journey.</noscript>
+  </main>
+  <p hidden id="storage" role="status">Storage unavailable · This run is temporary.</p>
+  <dialog id="cover-about" aria-labelledby="topic"></dialog>
+  <template id="instructions" aria-label="About / How to play">
+    <p>Your ship crashed inside a website. Follow the glowing planet on the map to restore each world.</p>
+    <p>Tap a puzzle piece or use Tab and Enter. On ice, swipe or use the arrow keys.</p>
+    <p>Undo and reset are free. Each hint costs one star, down to one star. The third hint shows a move.</p>
+    <p>Your route saves in this browser. Take your time.</p>
+  </template>
   <script src="js/analytics.js"></script>
   <script src="js/audio.js"></script>
-
-  <!-- v4 Engine, Rooms & UI -->
-  <script src="js/engine.js"></script>
-  <script src="js/desktop-stage.js"></script>
-  <script src="js/rooms/room1-bedroom.js"></script>
-  <script src="js/rooms/room2-library.js"></script>
-  <script src="js/rooms/room3-darkroom.js"></script>
-  <script src="js/rooms/room4-workshop.js"></script>
-  <script src="js/rooms/room5-door.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="js/orbit/rules.js"></script>
+  <script src="js/orbit/art.js"></script>
+  <script src="js/orbit/game.js"></script>
 </body>
-
 </html>

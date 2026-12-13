@@ -1,4 +1,16 @@
-# ESCAPE THE WEBSITE — Storybook Edition (v4)
+# Escape the Website
+
+Open `index.html` to play the five-world space adventure. Start on the route map and restore power, oxygen, the signal, fuel and the launch gate. You can play with touch, mouse or keyboard. Use the arrow keys on ice and keys 1–4 for the signal pads.
+
+- `js/orbit/game.js` handles navigation, hints, controls and progress in `escape_orbit_1`.
+- `js/orbit/rules.js` holds the puzzle rules, state validation and hint solvers. Run `node --test tests/test-orbit.js` to check them.
+- `js/orbit/art.js` draws the scenery and pixel lettering. `css/orbit.css` handles responsive layouts and reduced motion.
+- The game reuses the audio and analytics modules. No build step is needed.
+
+## Earlier Storybook edition
+
+Open `classic.html` for the previous game and its separate save. The notes below describe that edition with its original filenames.
+
 
 An illustrated, full-screen 2D storybook escape game. You opened the wrong page and were pulled into a house hidden inside an old website. Explore five rooms, collect four diary pages left by the person trapped before you, and unlock the Final Door back out.
 

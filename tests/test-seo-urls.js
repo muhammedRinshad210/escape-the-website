@@ -27,7 +27,7 @@ const LEGACY = 'muhammedrinshad210.github.io';
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
-const uiJs = fs.readFileSync(path.join(ROOT, 'js', 'ui.js'), 'utf8');
+const uiJs = fs.readFileSync(path.join(ROOT, 'js', 'orbit', 'game.js'), 'utf8');
 const analyticsJs = fs.readFileSync(path.join(ROOT, 'js', 'analytics.js'), 'utf8');
 
 // 1. Canonical + Open Graph + Twitter point at the production host
@@ -72,7 +72,7 @@ assert(html.includes('id="cover-about"') && html.includes('About / How to play')
 assert(!html.includes('741') && !html.includes('torch, magnet, clock, fruit'), 'About / How to play omits puzzle answers');
 
 // 6. No legacy host references anywhere in shipped files
-[['index.html', html], ['sitemap.xml', sitemap], ['robots.txt', robots], ['js/ui.js', uiJs]].forEach(([name, body]) => {
+[['index.html', html], ['sitemap.xml', sitemap], ['robots.txt', robots], ['js/orbit/game.js', uiJs]].forEach(([name, body]) => {
     assert(!body.includes(LEGACY), 'No legacy host in ' + name);
 });
 
