@@ -59,6 +59,7 @@ assert(noteRes.caption.includes('Where time stands still'), 'Note displays riddl
 const frozenClockRes = engine.inspectHotspot(`clock_${frozenIdx}`);
 const tickClockRes = engine.inspectHotspot(`clock_${catIdx}`);
 assert(frozenClockRes.caption.toLowerCase().includes('frozen'), 'Frozen clock inspection reports frozen hands');
+assert(flags.frozenClockRead === true, 'Frozen clock marks the memory clue as read');
 assert(tickClockRes.caption.toLowerCase().includes('tick'), 'Ticking clock inspection reports ticking');
 
 // Wrong Wardrobe: Cat (triggers cat reaction & varies text on repeat)
@@ -232,6 +233,8 @@ fullEngine.startGame();
 
 // Room 1 -> 2 -> 3 -> 4 -> 5
 const rf1 = fullEngine.getRoomState('room1').flags;
+fullEngine.inspectHotspot('note');
+fullEngine.inspectHotspot(`clock_${rf1.frozenIndex}`);
 fullEngine.inspectHotspot(`wardrobe_${rf1.frozenIndex}`);
 fullEngine.selectItem('torch');
 fullEngine.inspectHotspot('rug');

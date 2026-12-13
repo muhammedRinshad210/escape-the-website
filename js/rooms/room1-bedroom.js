@@ -22,6 +22,13 @@
     return pool[next];
   }
 
+  function torchNotHere() {
+    return {
+      wrong: true,
+      caption: 'The light slides away. The hidden clue is under the rug.'
+    };
+  }
+
   function makeClockLayer(idx, isFrozen) {
     const x = WARDROBE_XS[idx];
     const clockSrc = `assets/images/room1/clock-${idx + 1}.svg`;
@@ -64,6 +71,13 @@
     const frozenIdx = Number(flags.frozenIndex);
     const catIdx = Number(flags.catIndex);
     const openKey = `wardrobeOpen_${idx}`;
+
+    if (idx === frozenIdx && !flags.noteRead) {
+      return { caption: 'The still wardrobe stays shut. Read the note by the door first.' };
+    }
+    if (idx === frozenIdx && !flags.frozenClockRead) {
+      return { caption: 'The lock is cold. Find the clock that stopped before opening it.' };
+    }
 
     ctx.setFlag(openKey, true);
 
@@ -120,8 +134,9 @@
   function handleClockInspect(idx, ctx) {
     const frozenIdx = Number(ctx.roomState.flags.frozenIndex);
     if (idx === frozenIdx) {
+      ctx.setFlag('frozenClockRead', true);
       return {
-        caption: 'This clock is frozen. Its hands do not move at all.'
+        caption: 'This clock is frozen. Its hands do not move at all. The blue hand points down.'
       };
     }
     return {
@@ -134,8 +149,8 @@
     id: 'room1',
     number: 'ROOM 1',
     title: 'The Bedroom',
-    mission: 'Find the key to the door.',
-    introCaption: 'The door is locked. Someone left a note.',
+    mission: 'Wake the house and find the way out.',
+    introCaption: 'Something is awake in the bedroom. The door is listening.',
     assets: [
       'assets/images/room1/bedroom-bg.webp',
       'assets/images/room1/door.svg',
@@ -187,6 +202,9 @@
 
       const layers = [
         '<img class="room-bg-img" src="assets/images/room1/bedroom-bg.webp" alt="" draggable="false">',
+        '<div class="room1-memory-vignette" aria-hidden="true"></div>',
+        '<div class="room1-chapter-mark" aria-hidden="true"><span>CHAPTER I</span><strong>THE HOUSE WAKES</strong></div>',
+        flags.noteRead ? '<div class="room1-memory-thread" aria-hidden="true"><span></span></div>' : '',
         roomLit ? '<div class="room-torch-glow" aria-hidden="true"></div>' : '',
         // 3 Clocks
         makeClockLayer(0, frozenIdx === 0),
@@ -232,12 +250,7 @@
         },
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return {
-              consumed: true,
-              caption: 'Torchlight spills across the room! Something glints under the rug corner.'
-            };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -252,9 +265,7 @@
         onInspect: (ctx) => handleClockInspect(0, ctx),
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return { consumed: true, caption: 'Torchlight brightens the room—something glints under the rug!' };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -269,9 +280,7 @@
         onInspect: (ctx) => handleClockInspect(1, ctx),
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return { consumed: true, caption: 'Torchlight brightens the room—something glints under the rug!' };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -286,9 +295,7 @@
         onInspect: (ctx) => handleClockInspect(2, ctx),
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return { consumed: true, caption: 'Torchlight brightens the room—something glints under the rug!' };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -303,9 +310,7 @@
         onInspect: (ctx) => handleWardrobeInspect(0, ctx),
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return { consumed: true, caption: 'You shine the torch across the floor. A glint appears under the rug!' };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -320,9 +325,7 @@
         onInspect: (ctx) => handleWardrobeInspect(1, ctx),
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return { consumed: true, caption: 'You shine the torch across the floor. A glint appears under the rug!' };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -337,9 +340,7 @@
         onInspect: (ctx) => handleWardrobeInspect(2, ctx),
         onUseItem(itemId, ctx) {
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return { consumed: true, caption: 'You shine the torch across the floor. A glint appears under the rug!' };
+            return torchNotHere();
           }
           return { wrong: true };
         }
@@ -422,12 +423,7 @@
             };
           }
           if (itemId === 'torch') {
-            ctx.consumeItem('torch');
-            ctx.setFlag('roomLit', true);
-            return {
-              consumed: true,
-              caption: 'The torch lights up the room! Look—something glints under the rug.'
-            };
+            return torchNotHere();
           }
           return { wrong: true };
         }

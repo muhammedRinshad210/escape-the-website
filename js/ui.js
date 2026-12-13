@@ -23,9 +23,19 @@
       btnCoverStart: document.getElementById('btn-cover-start'),
       btnAboutStart: document.getElementById('btn-about-start'),
       coverLoading: document.getElementById('cover-loading'),
+      missionScreen: document.getElementById('mission-screen'),
+      missionBack: document.getElementById('btn-mission-back'),
+      missionStart: document.getElementById('btn-mission-start'),
+      missionProgressLabel: document.getElementById('mission-progress-label'),
+      missionBeatKicker: document.getElementById('mission-beat-kicker'),
+      missionStoryTitle: document.getElementById('mission-story-title'),
+      missionStoryText: document.getElementById('mission-story-text'),
+      missionStoryProgress: document.getElementById('mission-story-progress'),
       appShell: document.getElementById('app-shell'),
       roomNumber: document.getElementById('hud-room-number'),
+      roomTitle: document.getElementById('hud-room-title'),
       mission: document.getElementById('hud-mission'),
+      chapterProgress: document.getElementById('chapter-progress'),
       btnMute: document.getElementById('btn-mute'),
       iconSoundWaves: document.getElementById('icon-sound-waves'),
       iconSoundMute: document.getElementById('icon-sound-mute'),
@@ -74,8 +84,10 @@
       wrongOverlay: document.getElementById('wrong-reaction-overlay'),
       doorLightWash: document.getElementById('door-light-wash'),
       captionBar: document.getElementById('caption-bar'),
+      captionKicker: document.getElementById('caption-kicker'),
       captionText: document.getElementById('caption-text'),
       inventoryBag: document.getElementById('inventory-bag'),
+      inventoryPrompt: document.getElementById('inventory-prompt'),
       btnHint: document.getElementById('btn-hint'),
       hintLevelBadge: document.getElementById('hint-level-badge'),
       dragGhost: document.getElementById('drag-ghost'),
@@ -109,6 +121,31 @@
     let codeEntry = '';
     let beamPos = { x: 26, y: 35 };
     const preloadedRooms = new Map();
+    let storyBeatIndex = 0;
+
+    const storyBeats = [
+      {
+        kicker: 'A STRANGE THING HAPPENED',
+        title: 'The page opened back.',
+        text: 'You clicked a quiet corner of the website. Something on the other side heard you.',
+        status: 'STORY BEAT 01 · LISTEN',
+        action: 'Listen closer'
+      },
+      {
+        kicker: 'THE HOUSE REMEMBERS',
+        title: 'A room is waiting for your attention.',
+        text: 'Do not search for a button. Look for the thing that feels slightly out of place.',
+        status: 'STORY BEAT 02 · NOTICE',
+        action: 'Look inside'
+      },
+      {
+        kicker: 'THE FIRST DOOR',
+        title: 'Wake the house gently.',
+        text: 'Five rooms are holding one broken story. Start with the room that still has a pulse.',
+        status: 'STORY BEAT 03 · ENTER',
+        action: 'Wake the house'
+      }
+    ];
 
     function getRoomNumber(roomId) {
       const idx = engine && Array.isArray(engine.roomOrder) ? engine.roomOrder.indexOf(roomId) : -1;
@@ -251,6 +288,11 @@
 
     function setCaption(text, tone) {
       if (dom.captionText) dom.captionText.textContent = text || '';
+      if (dom.captionKicker) {
+        dom.captionKicker.textContent = tone === 'hint'
+          ? 'A SMALL CLUE'
+          : (tone === 'wrong' ? 'THE HOUSE OBJECTS' : 'THE HOUSE');
+      }
       if (dom.captionBar) {
         dom.captionBar.classList.toggle('is-hint', tone === 'hint');
         dom.captionBar.classList.toggle('is-wrong', tone === 'wrong');
@@ -722,8 +764,20 @@
       const rs = engine.getRoomState(room.id);
 
       if (dom.roomNumber) dom.roomNumber.textContent = room.number;
+      if (dom.roomTitle) dom.roomTitle.textContent = String(room.title || '').toUpperCase();
       if (dom.mission) dom.mission.textContent = room.mission;
       if (dom.hintLevelBadge) dom.hintLevelBadge.textContent = `${rs.hintLevel}/3`;
+      if (dom.sceneFrame) dom.sceneFrame.dataset.roomId = room.id;
+
+      if (dom.chapterProgress) {
+        const currentNumber = getRoomNumber(room.id);
+        dom.chapterProgress.querySelectorAll('.chapter-dot').forEach((dot) => {
+          const chapter = Number(dot.dataset.chapter || 0);
+          dot.classList.toggle('is-current', chapter === currentNumber);
+          dot.classList.toggle('is-complete', chapter < currentNumber);
+          dot.classList.toggle('is-locked', chapter > currentNumber);
+        });
+      }
 
       if (dom.sceneArt) {
         if (typeof room.renderSceneHtml === 'function') {
@@ -807,6 +861,16 @@
       if (!room || !dom.inventoryBag) return;
       const rs = engine.getRoomState(room.id);
       const selectedId = engine.selectedItemId;
+
+      if (dom.inventoryPrompt) {
+        if (selectedId) {
+          dom.inventoryPrompt.textContent = 'Selected. Tap a target or another item.';
+        } else if (rs.inventory.length) {
+          dom.inventoryPrompt.textContent = 'Tap an item to carry its idea into the room.';
+        } else {
+          dom.inventoryPrompt.textContent = 'Your hands are empty. Look closely.';
+        }
+      }
 
       dom.inventoryBag.innerHTML = '';
       dom.inventoryBag.classList.toggle('is-compact', rs.inventory.length > 3);
@@ -1200,6 +1264,10 @@
       const infoCol = dom.coverBookCard ? dom.coverBookCard.querySelector('.cover-info-col') : null;
 
       const finishOpen = () => {
+        if (dom.missionScreen) {
+          dom.missionScreen.classList.add('hidden');
+          dom.missionScreen.setAttribute('aria-hidden', 'true');
+        }
         if (dom.coverScreen) {
           dom.coverScreen.classList.add('hidden');
           dom.coverScreen.style.opacity = '';
@@ -1240,6 +1308,52 @@
       }
 
       finishOpen();
+    }
+
+    function renderStoryGate() {
+      const beat = storyBeats[Math.max(0, Math.min(storyBeats.length - 1, storyBeatIndex))];
+      if (!beat) return;
+      if (dom.missionBeatKicker) dom.missionBeatKicker.textContent = beat.kicker;
+      if (dom.missionStoryTitle) dom.missionStoryTitle.textContent = beat.title;
+      if (dom.missionStoryText) dom.missionStoryText.textContent = beat.text;
+      if (dom.missionProgressLabel) dom.missionProgressLabel.textContent = beat.status;
+      if (dom.missionStart) dom.missionStart.textContent = beat.action;
+      if (dom.missionStoryProgress) {
+        dom.missionStoryProgress.querySelectorAll('span').forEach((dot, index) => {
+          dot.classList.toggle('is-active', index === storyBeatIndex);
+          dot.classList.toggle('is-done', index < storyBeatIndex);
+        });
+      }
+    }
+
+    function openMissionMap() {
+      if (!dom.missionScreen) return;
+      if (dom.coverScreen) dom.coverScreen.classList.add('hidden');
+      dom.missionScreen.classList.remove('hidden');
+      dom.missionScreen.setAttribute('aria-hidden', 'false');
+      storyBeatIndex = 0;
+      renderStoryGate();
+      if (dom.missionStart) {
+        dom.missionStart.focus();
+      }
+    }
+
+    function advanceStoryGate() {
+      if (storyBeatIndex < storyBeats.length - 1) {
+        storyBeatIndex += 1;
+        renderStoryGate();
+        playSound('tap');
+        return;
+      }
+      openBookFromCover();
+    }
+
+    function closeMissionMap() {
+      if (!dom.missionScreen) return;
+      dom.missionScreen.classList.add('hidden');
+      dom.missionScreen.setAttribute('aria-hidden', 'true');
+      if (dom.coverScreen) dom.coverScreen.classList.remove('hidden');
+      if (dom.btnCoverStart) dom.btnCoverStart.focus();
     }
 
     async function runPageTurnTransition(nextRoomId, onComplete) {
@@ -1541,11 +1655,22 @@
     const initialTargetId = hasSavedProgress() ? engine.state.currentRoomId : 'room1';
     if (dom.btnCoverStart) {
       dom.btnCoverStart.textContent = hasSavedProgress() ? 'Continue' : 'Start';
-      dom.btnCoverStart.addEventListener('click', openBookFromCover);
+      dom.btnCoverStart.addEventListener('click', openMissionMap);
     }
     if (dom.btnAboutStart) {
       dom.btnAboutStart.textContent = hasSavedProgress() ? 'Continue Game' : 'Start Game';
-      dom.btnAboutStart.addEventListener('click', openBookFromCover);
+      dom.btnAboutStart.addEventListener('click', openMissionMap);
+    }
+    if (dom.missionBack) dom.missionBack.addEventListener('click', closeMissionMap);
+    if (dom.missionStart) dom.missionStart.addEventListener('click', advanceStoryGate);
+    if (dom.missionScreen) {
+      dom.missionScreen.querySelectorAll('.mission-route-node').forEach((node) => {
+        node.addEventListener('click', () => {
+          if (node.dataset.roomId !== 'room1') return;
+          if (dom.missionProgressLabel) dom.missionProgressLabel.textContent = 'MISSION 01 · THE HOUSE WAKES';
+          if (dom.missionStart) dom.missionStart.focus();
+        });
+      });
     }
     if (window.matchMedia && window.EscapeV4Desktop) {
       const desktopMql = window.matchMedia(window.EscapeV4Desktop.DESKTOP_MQL);
