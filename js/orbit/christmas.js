@@ -34,6 +34,7 @@
   const packed = new Set();
   let bells;
   let moves;
+  let trail = [0];
   function control(action, label) {
     return `<button data-winter="${action}">${label}</button>`;
   }
@@ -47,13 +48,42 @@
     target.focus({preventScroll:true});
   }
   function menu() {
-    show('Christmas games', `<p>Two bonus puzzles for Christmas Eve. Closing a puzzle ends that round.</p>
-      ${control('gifts','🎁 Pack the sleigh')}${control('bells','🔔 Bell parade')}`);
+    show('Christmas games', `<p>Three Christmas Eve puzzles. Closing a puzzle ends that round.</p>
+      ${control('trail','🛷 Snow Trail')}${control('gifts','🎁 Pack the sleigh')}${control('bells','🔔 Bell parade')}`);
     panel.querySelector('[data-winter="menu"]').remove();
   }
   function win(title, message, next) {
     window.audioManager?.playResonanceSuccess();
-    show(title, `<p>✨ ${message}</p>${control(next,'Play the other game')}`);
+    show(title, `<p>✨ ${message}</p>${control(next,'Next puzzle')}`);
+  }
+  function snowTrail() {
+    const current = trail[trail.length - 1];
+    if (current === 12) return win('Gifts delivered!', 'Every doorstep got a Christmas gift.', 'gifts');
+    const options = [];
+    const squares = Array.from({length:16}, (_, cell) => {
+      const distance = Math.abs(cell % 4 - current % 4)
+        + Math.abs(Math.floor(cell / 4) - Math.floor(current / 4));
+      const home = cell === 12;
+      const visited = trail.includes(cell);
+      const allowed = !visited && distance === 1 && (!home || trail.length === 15);
+      if (allowed) options.push(cell);
+      let symbol = '❄';
+      let label = 'Snow';
+      if (home) { symbol = '🏠'; label = 'Home'; }
+      if (visited) { symbol = '🎁'; label = 'Delivered'; }
+      if (cell === current) { symbol = '🛷'; label = 'Sleigh'; }
+      return `<button data-winter="step${cell}" aria-label="${label} ${cell+1}"
+        ${allowed ? '' : 'disabled'}>${symbol}</button>`;
+    }).join('');
+    const status = options.length ? `${trail.length} / 15 stops · ${trail.length === 15 ? 'Tap home!' : 'Follow the glow'}` : 'Path blocked. Undo a step.';
+    show('Snow Trail', `<p>Visit every snow tile once, then go home. Move up, down, left or right.</p>
+      <div class="trail">${squares}</div><p role="status">${status}</p>`,
+      options.length ? 'step' + options[0] : 'back', 'trail');
+    const actions = panel.querySelector('.winter-actions');
+    actions.insertAdjacentHTML('afterbegin', control('back','Undo'));
+    const undo = actions.firstElementChild;
+    undo.disabled = trail.length === 1;
+    if (!options.length) undo.focus();
   }
   function pack(focus) {
     const weight = [...packed].reduce((sum, index) => sum + gifts[index], 0);
@@ -75,7 +105,7 @@
     const remaining = bells.reduce((sum, value, i) =>
       sum + bells.slice(i+1).filter(other => other < value).length, 0);
     if (!remaining) {
-      win('Bells in tune!', 'You sorted the bells in ' + moves + ' swaps. The shortest tune takes 7.', 'gifts');
+      win('Bells in tune!', 'You sorted the bells in ' + moves + ' swaps. The shortest tune takes 7.', 'trail');
       return;
     }
     const row = bells.map(n => `<span>🔔<br>${n}</span>`).join('');
@@ -94,6 +124,13 @@
     if (!action) return;
     if (action === 'exit') return panel.close();
     if (action === 'menu') return menu();
+    if (action === 'trail' || action === 'back' || action.startsWith('step')) {
+      if (action === 'trail') trail = [0];
+      else if (action === 'back') trail.pop();
+      else trail.push(Number(action.slice(4)));
+      window.audioManager?.playUiTap();
+      return snowTrail();
+    }
     if (action === 'gifts') {
       packed.clear();
       return pack();

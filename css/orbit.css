@@ -225,7 +225,11 @@ dialog.winter { text-align:center; padding:20px; border-color:#ffda87; backgroun
 .winter .swaps { display:flex; justify-content:center; }
 .winter .swaps button { width:18%; font-size:1.35rem; }
 .winter [role=status] { color:#ffdf85; font-weight:bold; }
-.winter .choices button:disabled { opacity:.5; }
+.winter button:disabled { opacity:.55; }
+.winter .trail { display:grid; grid-template-columns:repeat(4,1fr); margin:auto; width:min(100%,280px); }
+.winter .trail button { margin:2px; padding:0; font-size:1.35rem; min-height:44px; }
+.winter .trail button:enabled { background:#145e71; border:2px solid #8affed; box-shadow:inset 0 0 14px #56ece855; }
+.winter:has(.trail) .winter-actions button { padding-inline:4px; font-size:.85rem; margin:2px; }
 .winter-actions { display:flex; justify-content:center; }
 .winter-actions button { padding-inline:8px; }
 @media(max-height:700px), (max-width:400px) {
@@ -240,12 +244,12 @@ dialog.winter { text-align:center; padding:20px; border-color:#ffda87; backgroun
   #home-intro h1 { width:61%; margin:6px 0; }
   #home-intro .saved { margin:0; }
   #home-intro .guide-link { padding:4px 0; }
-  dialog.winter[open]:has(.choices,.swaps) {
+  dialog.winter[open]:has(.choices,.swaps,.trail) {
     display:grid; grid-template-columns:1fr 1.2fr; gap:4px 12px;
     width:min(95vw,730px); align-items:center;
   }
   .winter h2 { font-size:1.35rem; }
-  .winter .choices { grid-area:1 / 2 / 5 / 3; }
+  .winter .choices,.winter .trail { grid-area:1 / 2 / 5 / 3; }
   .winter .line { grid-area:1 / 2 / 3 / 3; align-self:end; }
   .winter .swaps { grid-area:3 / 2 / 5 / 3; align-self:start; }
   .winter p { margin:2px 0; }
