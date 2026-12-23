@@ -225,3 +225,29 @@ dialog.winter { text-align:center; padding:20px; border-color:#ffda87; backgroun
 .winter .swaps { display:flex; justify-content:center; }
 .winter .swaps button { width:18%; font-size:1.35rem; }
 .winter [role=status] { color:#ffdf85; font-weight:bold; }
+.winter .choices button:disabled { opacity:.5; }
+.winter-actions { display:flex; justify-content:center; }
+.winter-actions button { padding-inline:8px; }
+@media(max-height:700px), (max-width:400px) {
+  dialog.winter { padding:12px; width:min(94vw,430px); }
+  .winter p { margin:8px 0; font-size:.94rem; }
+  .winter button { min-height:44px; }
+  .winter .choices button { gap:2px; padding:4px; font-size:1rem; }
+  .winter [role=status] { min-height:2.9em; }
+}
+@media(orientation:landscape) and (max-height:480px) {
+  #home-intro { width:min(63vw,480px); padding:6px 0; }
+  #home-intro h1 { width:61%; margin:6px 0; }
+  #home-intro .saved { margin:0; }
+  #home-intro .guide-link { padding:4px 0; }
+  dialog.winter[open]:has(.choices,.swaps) {
+    display:grid; grid-template-columns:1fr 1.2fr; gap:4px 12px;
+    width:min(95vw,730px); align-items:center;
+  }
+  .winter h2 { font-size:1.35rem; }
+  .winter .choices { grid-area:1 / 2 / 5 / 3; }
+  .winter .line { grid-area:1 / 2 / 3 / 3; align-self:end; }
+  .winter .swaps { grid-area:3 / 2 / 5 / 3; align-self:start; }
+  .winter p { margin:2px 0; }
+  .winter-actions button { padding-inline:5px; font-size:.9rem; }
+}

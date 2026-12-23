@@ -37,9 +37,11 @@
   function control(action, label) {
     return `<button data-winter="${action}">${label}</button>`;
   }
-  function show(title, body, focus) {
+  function show(title, body, focus, resetAction) {
+    const reset = resetAction ? control(resetAction, 'Reset') : '';
     panel.innerHTML = `<h2 id="winter-title">${title}</h2>${body}
-      <div>${control('menu','Games')}${control('exit','Close')}</div>`;
+      <div class="winter-actions">${reset}${control('menu','Games')}${control('exit','Close')}</div>`;
+    panel.scrollTop = 0;
     if (!panel.open) panel.showModal();
     const target = panel.querySelector(`[data-winter="${focus}"]`) || panel.querySelector('button');
     target.focus({preventScroll:true});
@@ -60,14 +62,14 @@
       return;
     }
     const choices = gifts.map((weight, i) =>
-      `<button data-winter="gift${i}" aria-pressed="${packed.has(i)}"><span aria-hidden="true">${packed.has(i)?'✓':'🎁'}</span>${weight} kg</button>`
+      `<button data-winter="gift${i}" aria-pressed="${packed.has(i)}" ${packed.size === 4 && !packed.has(i) ? 'disabled' : ''}><span aria-hidden="true">${packed.has(i)?'✓':'🎁'}</span>${weight} kg</button>`
     ).join('');
     let note = packed.size + '/4 gifts · ' + weight + '/30 kg';
     if (packed.size === 4) note += weight > 30 ? ' · Too heavy. Remove one.' : ' · Too light. Remove one.';
     else if (weight >= 30) note += ' · Remove a gift.';
     else note += ' · Need ' + (30 - weight) + ' kg';
     show('Pack the sleigh', `<p>Choose exactly four gifts weighing 30 kg in total. Tap again to remove.</p>
-      <div class="choices">${choices}</div><p role="status">${note}</p>${control('gifts','Reset')}`,focus);
+      <div class="choices">${choices}</div><p role="status">${note}</p>`,focus,'gifts');
   }
   function parade(focus) {
     const remaining = bells.reduce((sum, value, i) =>
@@ -82,7 +84,7 @@
     ).join('');
     show('Bell parade', `<p>Arrange the bells from 1 to 5. Each arrow swaps the two bells above it. Aim for 7 swaps.</p>
       <div class="line">${row}</div><div class="swaps">${swaps}</div>
-      <p role="status">${moves} swaps · ${remaining} pairs out of order</p>${control('bells','Reset')}`,focus);
+      <p role="status">${moves} swaps · ${remaining} pairs out of order</p>`,focus,'bells');
   }
   document.addEventListener('click', event => {
     if (event.target.closest('#christmas')) menu();
