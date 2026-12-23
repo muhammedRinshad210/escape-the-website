@@ -255,3 +255,32 @@ dialog.winter { text-align:center; padding:20px; border-color:#ffda87; backgroun
   .winter p { margin:2px 0; }
   .winter-actions button { padding-inline:5px; font-size:.9rem; }
 }
+.kitchen,.lights { width:100%; height:100%; padding:4%; border-radius:6%; background:#101429ed; border:1px solid #ffedab66; }
+.shelf { display:flex; justify-content:space-evenly; align-items:end; height:43%; border-bottom:5px solid #e3ad72; }
+.cup { width:32%; height:calc(var(--capacity)*18%); border:3px solid #ffebce; border-top:0; border-radius:0 0 15px 15px; position:relative; display:grid; place-items:center; background:linear-gradient(to top,#a74b29 var(--fill),#382438 var(--fill)); }
+.cup::after { content:''; position:absolute; left:100%; top:15%; width:24%; height:44%; border:3px solid #ffebce; border-radius:0 50% 50% 0; }
+.cup b { font:bold 5cqw monospace; text-shadow:0 1px 4px black; }
+.pour { display:grid; grid-template-columns:1fr 1fr; gap:3%; height:54%; margin-top:3%; }
+.pour .pad { color:#ffebce; font-size:clamp(.85rem,5cqw,1.2rem); background:#7e303a; }
+.lights { display:grid; place-items:center; grid-template:repeat(6,1fr)/repeat(6,1fr); gap:1%; padding:1%; background:#04282cf5; }
+.lights b { font:bold 4.6cqw monospace; }
+.lights .pad { width:100%; height:100%; border-radius:50%; font-size:7cqw; background:#174443; }
+.lights .lit { background:#fce48d; color:#9a3828; box-shadow:0 0 12px #ffb042; }
+.lights .matched { color:#77ffab; text-decoration:underline; }
+.lights .over { color:#ffcd68; }
+.stamps { gap:min(1.5vw,14px); }
+.stamps span { max-width:10vw; }
+.planet { --diam:min(9vw,14dvh,132px); }
+@media(max-aspect-ratio:1/1){
+  .planet { --diam:min(13vw,8dvh); }
+  .route { margin-bottom:5dvh; }
+}
+@media(orientation:landscape) and (max-width:900px){
+  .place { font-size:clamp(.56rem,1.35vw,.76rem); }
+}
+#count progress { display:block; margin:5px auto 0; width:68%; height:6px; border:0; border-radius:8px; overflow:hidden; background:#38374e; accent-color:var(--accent); }
+#count progress::-webkit-progress-bar { background:#38374e; }
+#count progress::-webkit-progress-value { background:var(--accent); }
+.lit-tree { text-align:center; color:#fffabe; font:bold min(8vw,7dvh)/1 monospace; text-shadow:0 0 12px #00ffb7,0 3px 3px #042e27; }
+.launch:has(.lit-tree) { background:radial-gradient(circle,#0e7558,#052a36 45%,#090821); }
+@media(max-height:600px) { #count progress { margin-top:2px; height:4px; } }

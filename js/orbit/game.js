@@ -7,33 +7,41 @@
   const main = $('main'), dialog = $('dialog');
   const homeIntro = $('#home-intro').outerHTML;
   const sounds = window.audioManager;
-  const scenes = ['solar','flora','echo','drift','gate'];
-  const colors = ['#ffaf58','#75ffb6','#ff92ec','#70edff','#ffdd72'];
-  const titles = ['Solar Relay','Bloom Lab','Echo Vault','Ice Run','Final Orbit'];
+  const scenes = ['solar','flora','echo','drift','gate','cocoa','tree'];
+  const colors = ['#ffaf58','#75ffb6','#ff92ec','#70edff','#ffdd72','#ffb575','#89ffbf'];
+  const titles = ['Solar Relay','Bloom Lab','Echo Vault','Ice Run','Final Orbit','Cocoa Stop','Tree Lights'];
   const missions = [
     'Tap tiles to turn the cables. Link IN to OUT.',
     'Open all 9 flowers. Tap a bud to flip it and its neighbors ↑ ↓ ← →.',
     'Play the signal, then copy the flashing pads in order.',
     'Slide to collect both crystals and stop on the striped exit.',
-    'Tap the rings to line up all three diamonds at the top.'
+    'Tap the rings to line up all three diamonds at the top.',
+    'Measure 4 cups in mug A. Pour until the other mug fills or the first runs dry.',
+    'Tap lights to match the totals above each column and beside each row.'
   ];
   const stories = [
     'Christmas Eve. The crash cut your power. Reconnect the solar relay.',
     'Power is back. Wake the oxygen garden so you can breathe.',
     'The garden picked up a transmission. Answer it to find your ship.',
     'Your ship is across the ice. Recover its two fuel crystals.',
-    'The ship is ready. Align the launch gate to leave the website.'
+    'The ship is ready. Align the launch gate to reach the North Pole.',
+    'The reindeer are cold. Measure four cups of cocoa to warm them up.',
+    'One last stop. Light the Christmas tree to guide the sleigh home.'
   ];
-  const rewards = ['Power restored','Oxygen online','Signal decoded','Engines fueled','Gate unlocked'];
-  const badges = ['bolt','leaf','signal','crystal','ship'];
+  const rewards = ['Power restored','Oxygen online','Signal decoded','Engines fueled','Gate unlocked','Reindeer ready','Tree lit'];
+  const badges = ['bolt','leaf','signal','crystal','ship','mug','pine'];
   const hints = [
     ['Start at IN. The glowing cable carries power.', 'Run across the top, back through the middle, then across the bottom.'],
     ['A corner tap flips three flowers. The center flips five.', 'Twice cancels a tap. Look for a group of closed flowers in a cross.'],
     ['Each pad has its own number, shape and tone.', 'Replay as often as you like. Each new signal keeps the tail of the last.'],
     ['You glide until a rock or the edge stops you.', 'Collect crystals as you pass. Use the rocks as brakes.'],
-    ['A turn moves the next smaller ring backwards.', 'Finish the outer ring first, then the middle, then the inner.']
+    ['A turn moves the next smaller ring backwards.', 'Finish the outer ring first, then the middle, then the inner.'],
+    ['Try leaving two cups in A.', 'Store two cups in B, refill A, then pour into B.'],
+    ['Start with a line marked 5.', 'The middle column forms the trunk. A gold number means too many lights.']
   ];
   const paths = {
+    mug:'M4 9h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a3 3 0 0 1 0 6h-2M8 6V3m5 3V2',
+    pine:'M12 2 5 11h3l-5 7h18l-5-7h3zM12 18v4',
     bolt:'M14 2 4 14h7l-1 8 10-12h-7z',
     leaf:'M4 21 15 10M6 19C-1 5 12 7 20 3Q22 22 6 19Z',
     signal:'M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4',
@@ -57,16 +65,17 @@
   const number = n => String(n).padStart(2,'0');
   const clock = () => number(Math.floor(run.seconds/60))+':'+number(run.seconds%60);
   const fresh = () => ({room:0, puzzle:G.fresh(0), stars:[], hints:0, moves:0, seconds:0});
-  const track = (event, extra={}) => window.trackEvent?.(event,{room_number:Math.min(5,run.room+1),...extra});
+  const track = (event, extra={}) => window.trackEvent?.(event,{room_number:Math.min(titles.length,run.room+1),...extra});
   const sound = (cue, n) => sounds?.[cue]?.(n);
   function load() {
     try {
       const s=JSON.parse(localStorage.getItem(key));
-      if (!s || !Number.isInteger(s.room) || s.room<0 || s.room>5 ||
+      if (s?.room===5 && s.puzzle==null) s.puzzle=G.fresh(5);
+      if (!s || !Number.isInteger(s.room) || s.room<0 || s.room>titles.length ||
           !Array.isArray(s.stars) || s.stars.length!==s.room ||
           !s.stars.every(v=>[1,2,3].includes(v)) ||
           ![s.moves,s.seconds,s.hints].every(v=>Number.isSafeInteger(v)&&v>=0) ||
-          (s.room<5 && (!G.valid(s.room,s.puzzle)||G.won(s.room,s.puzzle)))) return null;
+          (s.room<titles.length && (!G.valid(s.room,s.puzzle)||G.won(s.room,s.puzzle)))) return null;
       return s;
     } catch { return null; }
   }
@@ -98,15 +107,17 @@
     screen('home','home',homeIntro);
     $('#home-intro h1').innerHTML=OrbitArt.word('ESCAPE',false)+OrbitArt.word('THE WEBSITE',true);
     $('#home-intro h1').setAttribute('aria-label','Escape the Website');
-    $('#home-actions').innerHTML=button('start',run?(run.room===5?'View escape':'Continue'):'Start game','play','primary')
+    $('#home-actions').innerHTML=button('start',run?(run.room===titles.length?'View escape':'Continue'):'Start game','play','primary')
       +button('help','How to play','help');
-    if(run)$('#home-intro').insertAdjacentHTML('beforeend',`<p class="saved">${run.room} / 5 worlds cleared &nbsp; · &nbsp; ${clock()}</p>`);
+    if(run)$('#home-intro').insertAdjacentHTML('beforeend',`<p class="saved">${run.room} / 7 worlds cleared &nbsp; · &nbsp; ${clock()}</p>`);
   }
   function map() {
-    if(run.room===5)return finale();
+    if(run.room===titles.length)return finale();
     const r=run.room;
     const vertical = matchMedia('(max-aspect-ratio: 1/1)').matches;
-    const points=vertical?[[24,12],[70,30],[28,50],[72,70],[26,88]]:[[10,65],[30,26],[50,61],[70,24],[90,59]];
+    const points=vertical
+      ? [[23,8],[75,20],[23,34],[75,46],[23,60],[75,72],[23,86]]
+      : [[8,61],[22,23],[36,61],[50,23],[64,61],[78,23],[92,61]];
     let route='';
     const nodes=points.map(([x,y],i)=>{
       if(i){
@@ -121,7 +132,7 @@
         <span class="orb">${i>r?icon('lock'):i<r?icon('check'):''}</span>
         <span class="place">${number(i+1)} &nbsp;${titles[i]}</span></button>`;
     }).join('');
-    screen('map','map',`<section class="atlas"><div><p class="eyebrow">${r} of 5 worlds restored</p>
+    screen('map','map',`<section class="atlas"><div><p class="eyebrow">${r} of 7 worlds restored</p>
       <h2>Christmas route</h2></div>
       <div class="route"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${route}</svg>${nodes}</div>
       <div class="brief"><p>${stories[r]}</p>${button('enter',run.moves?'Resume mission':'Enter '+titles[r],'play','primary')}</div></section>`);
@@ -172,7 +183,35 @@
       ${icon('ship')}</div>
       <div class="switches">${p.map((v,i)=>pad(i,sizes[i]+', '+(v===0?'aligned':v*45+' degrees'),sizes[i],'t'+i)).join('')}</div></div>`;
   }
-  const boards=[cable,flowers,echo,ice,gate];
+  const pours = ['Fill A','Fill B','A → B','B → A','Empty A','Empty B'];
+  function cocoa(p) {
+    const mugs=p.map((amount,i)=>{
+      const capacity=i ? 3 : 5;
+      return `<div class="cup" style="--fill:${100*amount/capacity}%;--capacity:${capacity}">
+        <b>${i?'B':'A'} · ${amount}/${capacity}</b></div>`;
+    }).join('');
+    return `<div class="kitchen"><div class="shelf">${mugs}</div>
+      <div class="pour">${pours.map((label,i)=>pad(i,label,label)).join('')}</div></div>`;
+  }
+  const bulbs = mask => mask.toString(2).split('1').length-1;
+  function tree(p) {
+    function clue(actual,goal) {
+      const state=actual===goal?'matched':actual>goal?'over':'';
+      return `<b class="${state}" aria-label="${actual} of ${goal}">${actual}/${goal}</b>`;
+    }
+    const column=(rows,x)=>rows.filter(row=>row & (1<<x)).length;
+    let cells='<span aria-hidden="true">⭐</span>';
+    for(let x=0;x<5;x++)cells+=clue(column(p,x),column(G.tree,x));
+    p.forEach((mask,y)=>{
+      cells+=clue(bulbs(mask),bulbs(G.tree[y]));
+      for(let x=0;x<5;x++){
+        const on=mask & (1<<x);
+        cells+=pad(y*5+x,`Row ${y+1} column ${x+1}, ${on?'on':'off'}`,on?'✦':'·',on?'lit':'');
+      }
+    });
+    return `<div class="lights">${cells}</div>`;
+  }
+  const boards=[cable,flowers,echo,ice,gate,cocoa,tree];
   function status() {
     const p=run.puzzle;
     switch(run.room){
@@ -180,19 +219,22 @@
         const n=G.power(p).live.length;
         return n+(n===1?' tile powered':' tiles powered');
       }
-      case 1: return p.toString(2).split('1').length-1+' / 9 open';
+      case 1: return bulbs(p)+' / 9 open';
       case 2: return 'Signal '+(p.round+1)+' / 3';
       case 3: return [0,1,1,2][p[1]]+' / 2 crystals';
+      case 5: return 'Mug A · '+p[0]+' / 4 cups';
+      case 6: return p.reduce((sum,row)=>sum+bulbs(row),0)+' / 13 lights';
       case 4: return p.filter(v=>v===0).length+' / 3 aligned';
     }
   }
   const advice=['Power starts at the top left.','Start with the top-left bud.',
-    'Sound is optional. Watch the numbers.','Swipe or use arrows. Slide until blocked.','Each turn pulls the ring inside it back one step.'];
+    'Sound is optional. Watch the numbers.','Swipe or use arrows. Slide until blocked.','Each turn pulls the ring inside it back one step.',
+    'A holds 5 cups. B holds 3.', 'Each label shows lit / needed. Green means matched.'];
   function enter() {
     const r=run.room;
     track('room_start',{resumed:run.moves>0});
     screen('room',scenes[r],`<section class="mission">
-      <div class="task"><p class="eyebrow">Room ${number(r+1)} / 05</p><h2>${titles[r]}</h2>
+      <div class="task"><p class="eyebrow">Room ${number(r+1)} / 07</p><h2>${titles[r]}</h2>
       <p>${missions[r]}</p></div>
       <div id="board"></div>
       <div class="console"><strong id="count"></strong>
@@ -205,6 +247,19 @@
     const r=run.room, p=run.puzzle;
     $('#board').innerHTML=boards[r](p);
     $('#count').textContent=status();
+    const progress = [
+      () => G.power(p).live.length/9,
+      () => bulbs(p)/9,
+      () => (p.round+p.index/G.melody(p).length)/3,
+      () => [0,1,1,2][p[1]]/3,
+      () => p.filter(angle=>angle===0).length/3
+    ];
+    if (progress[r]) {
+      const meter=document.createElement('progress');
+      meter.setAttribute('aria-label',titles[r]+' progress');
+      meter.value=progress[r]();
+      $('#count').append(meter);
+    }
     $('#feedback').textContent=message || (r===1 && p!==G.fresh(1) ? 'Open flowers can close again. Try Undo.' : advice[r]);
     $('[data-act="undo"]').disabled=!history.length;
     if(focus!=null) $(`[data-move="${focus}"]`)?.focus({preventScroll:true});
@@ -249,7 +304,7 @@
       const target=$(`[data-move="${a}"]`);
       target?.classList.add('guide');
       message=['Turn the marked tile.','Tap the marked flower, then check what changed.', 'Next pad is '+(a+1)+'.',
-        a<0?'Reset the ice run.':'Slide '+G.dirs[a]+'.','Turn the '+sizes[a]+' ring.'][r];
+        a<0?'Reset the ice run.':'Slide '+G.dirs[a]+'.','Turn the '+sizes[a]+' ring.',pours[a],'Toggle the marked light.'][r];
     }
     $('#feedback').textContent=message;
   }
@@ -258,6 +313,10 @@
     const r=run.room, prev=run.puzzle;
     const next=G.move(r,prev,a);
     let msg;
+    if(r===5 && next[0]===prev[0] && next[1]===prev[1]){
+      $('#feedback').textContent='No change. Check the mug levels.';
+      return;
+    }
     if(r===3 && prev[0]===next[0]){
       $('#feedback').textContent='Blocked. Try another direction.';
       sound('playLockedSound');
@@ -276,21 +335,34 @@
       } else if(!next.index) {
         track('wrong_choice');
         msg='Try that signal again. Press Play signal to repeat it.';
-      } else msg='Correct. Keep going.';
+      } else msg='Correct! '+(G.melody(next).length-next.index)+' notes left.';
     } else {
       sound(r===3?'playTerminalScan':'playUiTap');
-      if(r===1){
-        const count = mask => mask.toString(2).split('1').length-1;
-        msg = count(next)>count(prev) ? 'More flowers open! Keep going.' : 'Tap again to reverse this move.';
+      if(r===0){
+        const change=G.power(next).live.length-G.power(prev).live.length;
+        msg=change>0?'Power extended! Follow the glow.':change<0?'Circuit broken. Undo or turn again.':'Connect the glowing end to the next tile.';
       }
-      if(r===3 && next[1]!==prev[1]) msg='Crystal secured!';
+      if(r===4)msg=next[a]===0?sizes[a]+' aligned!':sizes[a]+' needs '+(8-next[a])+' more turns.';
+      if(r===5)msg='A has '+next[0]+' cups. B has '+next[1]+'.';
+      if(r===1){
+        msg = bulbs(next)>bulbs(prev) ? (9-bulbs(next))+' left to bloom!' : 'Tap again to reverse this move.';
+      }
+      if(r===3 && next[1]===3) msg='Fuel ready! Stop on EXIT.';
+      else if(r===3 && next[1]!==prev[1]) msg='Crystal secured! One more to go.';
       else if(r===3 && next[0]===G.dock) msg='Collect both crystals first.';
     }
     save();
     draw(msg,fromRing?null:a);
     if(fromRing) $(`[data-ring="${a}"]`).focus({preventScroll:true});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    if(r===0) {
+    if(r===5){
+      document.querySelectorAll('.cup').forEach((cup,i)=>{
+        if(prev[i]===next[i])return;
+        cup.animate?.([{transform:'translateY(-5px)'},{transform:'none'}],220);
+      });
+    } else if(r===6){
+      $(`[data-move="${a}"]`).animate?.([{transform:'scale(.65)'},{transform:'scale(1.1)'},{transform:'none'}],220);
+    } else if(r===0) {
       $(`[data-move="${a}"] svg`).animate?.([{transform:'rotate(-90deg)'},{transform:'none'}],160);
     } else if(r===1) {
       document.querySelectorAll('.garden svg').forEach((bud,i)=>{
@@ -316,7 +388,7 @@
     history=[];
     run.puzzle=G.fresh(run.room)??null;
     save();
-    if(r===4){
+    if(run.room===titles.length){
       track('game_completed',{total_stars:total(),total_time_sec:run.seconds});
       sound('playEscapeFinalChord');
       return finale();
@@ -329,12 +401,12 @@
   }
   const total=()=>run.stars.reduce((a,b)=>a+b,0);
   function finale() {
-    screen('finale','out',`<div class="launch" aria-hidden="true">${icon('ship')}</div>
-      <div class="confetti" aria-hidden="true">${Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${colors[i%5]};animation-delay:${Math.random()*2}s"></i>`).join('')}</div>
-      <section class="intro"><p class="eyebrow">All five worlds restored</p>${logo('YOU','ESCAPED!','You escaped!')}
+    screen('finale','out',`<div class="launch" aria-hidden="true"><div class="lit-tree">⭐${G.tree.map(row=>`<div>${'✦'.repeat(bulbs(row))}</div>`).join('')}</div></div>
+      <div class="confetti" aria-hidden="true">${Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-delay:${Math.random()*2}s"></i>`).join('')}</div>
+      <section class="intro"><p class="eyebrow">All seven worlds restored</p>${logo('YOU','ESCAPED!','You escaped!')}
       <div class="stamps">${badges.map((name,i)=>`<span role="img" aria-label="${rewards[i]}, ${run.stars[i]} ${run.stars[i]===1?'star':'stars'}" style="--tone:${colors[i]};--delay:${1.45+i*.13}s">${icon(name)}</span>`).join('')}</div>
       <p class="hook">Home for Christmas. Merry Christmas!</p>
-      <p class="score">★ ${total()} / 15 &nbsp; · &nbsp; ${clock()}</p>
+      <p class="score">★ ${total()} / 21 &nbsp; · &nbsp; ${clock()}</p>
       <div class="actions">${button('replay','Play again','play','primary')}${button('share','Share result')}</div>
       <p role="status" id="shared"></p></section>`);
   }
@@ -350,7 +422,7 @@
   }
   async function share() {
     track('share_clicked');
-    const text=`I escaped all five worlds in ${clock()} with ${total()}/15 stars! ${gameUrl}`;
+    const text=`I escaped all seven worlds in ${clock()} with ${total()}/21 stars! ${gameUrl}`;
     try {
       if(navigator.share)await navigator.share({text});
       else {await navigator.clipboard.writeText(text); $('#shared').textContent='Result copied.';}

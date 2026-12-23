@@ -94,7 +94,7 @@ assert(analyticsJs.includes("typeof window.clarity === 'function'"), 'Clarity cu
 // 8. Deployment safety: no root-absolute asset references, declared files exist
 assert(!/(?:href|src)="\//.test(html), 'No root-absolute href/src paths');
 assert(fs.existsSync(path.join(ROOT, previewPath.slice(1))), 'The shared social preview exists at the declared path');
-assert(html.includes('<h1>Escape the Website</h1>') && html.includes('Solve five space puzzles'), 'Static HTML has a title and game summary without JavaScript');
+assert(html.includes('<h1>Escape the Website</h1>') && html.includes('Solve seven space puzzles'), 'Static HTML has a title and game summary without JavaScript');
 assert(guide.includes('One browser holds the run') && !/noindex/i.test(guide), 'Indexable guide explains the single-browser setup');
 assert(fs.existsSync(path.join(ROOT, 'assets', 'icons', 'favicon.svg')), 'favicon.svg exists at the declared path');
 

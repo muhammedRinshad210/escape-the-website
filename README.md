@@ -1,6 +1,6 @@
 # Escape the Website
 
-Open `index.html` to play the five-world space adventure. Start on the route map and restore power, oxygen, the signal, fuel and the launch gate. You can play with touch, mouse or keyboard. Use the arrow keys on ice and keys 1–4 for the signal pads.
+Open `index.html` to play the seven-world space adventure. Start on the route map and restore power, oxygen, the signal, fuel, the launch gate, the cocoa supply and the Christmas lights. You can play with touch, mouse or keyboard. Use the arrow keys on ice and keys 1–4 for the signal pads.
 
 - `js/orbit/game.js` handles navigation, hints, controls and progress in `escape_orbit_1`.
 - `js/orbit/rules.js` holds the puzzle rules, state validation and hint solvers. Run `node --test tests/test-orbit.js` to check them.

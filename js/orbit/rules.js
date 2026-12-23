@@ -55,6 +55,15 @@
     }
     return null;
   }
+  function pour([a,b], action) {
+    const right = Math.min(a, 3-b);
+    const left = Math.min(b, 5-a);
+    return [[5,b],[a,3],[a-right,b+right],[a+left,b-left],[0,b],[a,0]][action];
+  }
+  const tree = [4,14,14,31,4];
+  function lights(rows, cell) {
+    return rows.map((mask,i) => i === Math.floor(cell/5) ? mask ^ (1 << (cell%5)) : mask);
+  }
   function fresh(room) {
     switch (room) {
       case 0: return [10, 5, 3, 12, 5, 6, 9, 5, 10];
@@ -69,12 +78,15 @@
       }
       case 3: return [0, 0];
       case 4: return [5, 1, 6];
+      case 5: return [0,0];
+      case 6: return [0,0,0,0,0];
     }
   }
   const melody = p => p.notes.slice(p.round, 3 + p.round * 2);
   function won(room, p) {
     return [() => power(p).win, () => p === 511, () => p.round === 3,
-      () => p[0] === dock && p[1] === 3, () => p.every(n => n === 0)][room]();
+      () => p[0] === dock && p[1] === 3, () => p.every(n => n === 0),
+      () => p[0] === 4, () => p.every((row,i) => row === tree[i])][room]();
   }
   function move(room, p, action) {
     switch (room) {
@@ -86,6 +98,8 @@
         return { ...p, index: p.index + 1 };
       case 3: return slide(p, action);
       case 4: return rotate(p, action);
+      case 5: return pour(p,action);
+      case 6: return lights(p,action);
     }
   }
   function guide(room, p) {
@@ -95,6 +109,13 @@
       case 2: return melody(p)[p.index];
       case 3: return solve(p, 4, slide, n => won(3, n))?.[0] ?? -1;
       case 4: return p.findIndex(n => n !== 0);
+      case 5: return solve(p,6,pour,state => state[0] === 4)[0];
+      case 6: {
+        const row = p.findIndex((mask,i) => mask !== tree[i]);
+        if (row < 0) return -1;
+        const diff = p[row] ^ tree[row];
+        return row*5 + Math.log2(diff & -diff);
+      }
     }
   }
   const inRange = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
@@ -107,10 +128,12 @@
       case 2: return array(p?.notes, 7, 3) && inRange(p.round, 2) && inRange(p.index, 2 + p.round);
       case 3: return array(p, 2, 24) && p[1] <= 3 && !rocks.includes(p[0]);
       case 4: return array(p, 3, 7);
+      case 5: return array(p,2,5) && p[1] <= 3;
+      case 6: return array(p,5,31);
       default: return false;
     }
   }
-  const rules = { dirs, rocks, gems, dock, power, fresh, melody, move, guide, valid, won };
+  const rules = { tree, dirs, rocks, gems, dock, power, fresh, melody, move, guide, valid, won };
   if (typeof module === 'object') module.exports = rules;
   else root.OrbitRules = rules;
 })(globalThis);

@@ -12,7 +12,7 @@ function finish(room,puzzle){
   }
   assert.fail('Hint loop in room '+room);
 }
-for(let r=0;r<5;r++)test('Room '+(r+1)+' can be finished after a saved move',()=>{
+for(let r=0;r<7;r++)test('Room '+(r+1)+' can be finished after a saved move',()=>{
   const p=G.fresh(r);
   assert.equal(G.won(r,p),false);
   assert.equal(G.valid(r,null),false);
@@ -47,4 +47,11 @@ test('Every reachable ice position can still reach the exit with fuel',()=>{
 });
 test('All 512 ring configurations can align',()=>{
   for(let n=0;n<512;n++)finish(4,[n%8,(n>>3)%8,n>>6]);
+});
+test('Cocoa hints work after any fill or pour',()=>{
+  for(let a=0;a<=5;a++)for(let b=0;b<=3;b++)finish(5,[a,b]);
+});
+test('The tree guide can remove extra lights and restore missing ones',()=>{
+  finish(6,[31,31,31,31,31]);
+  assert.equal(G.won(6,[4,14,14,31,4]),true);
 });
