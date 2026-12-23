@@ -24,6 +24,9 @@ function assert(condition, name) {
 const PROD = 'https://escape-the-website.onrender.com';
 const LEGACY = 'muhammedrinshad210.github.io';
 
+const guidePath = '/escape-room-for-couples.html';
+const guide = fs.readFileSync(path.join(ROOT, guidePath.slice(1)), 'utf8');
+const previewPath = '/assets/images/orbit-preview.jpg';
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
@@ -38,10 +41,10 @@ const ogUrl = html.match(/<meta property="og:url" content="([^"]+)">/);
 assert(ogUrl && ogUrl[1] === PROD + '/', 'og:url matches the canonical production URL');
 
 const ogImage = html.match(/<meta property="og:image" content="([^"]+)">/);
-assert(ogImage && ogImage[1] === PROD + '/assets/images/og-preview.png', 'og:image is an absolute production URL');
+assert(ogImage && ogImage[1] === PROD + previewPath, 'og:image is an absolute production URL');
 
 const twitterImage = html.match(/<meta name="twitter:image" content="([^"]+)">/);
-assert(twitterImage && twitterImage[1] === PROD + '/assets/images/og-preview.png', 'twitter:image is an absolute production URL');
+assert(twitterImage && twitterImage[1] === PROD + previewPath, 'twitter:image is an absolute production URL');
 
 // 2. Structured data parses and uses the production URL
 const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -52,14 +55,19 @@ try {
     ld = null;
 }
 assert(ld !== null, 'JSON-LD block parses as valid JSON');
-assert(ld && ld.url === PROD + '/', 'JSON-LD url is the production URL');
-assert(ld && typeof ld['@id'] === 'string' && ld['@id'].startsWith(PROD + '/'), 'JSON-LD @id is scoped to the production URL');
+const site = ld?.['@graph']?.find(node => node['@type'] === 'WebSite');
+const page = ld?.['@graph']?.find(node => node['@type'] === 'WebPage');
+const game = ld?.['@graph']?.find(node => node['@type'] === 'VideoGame');
+assert(site?.url === PROD + '/', 'WebSite URL is the production URL');
+assert(page?.url === PROD + '/' && game?.url === PROD + '/', 'Page and game entities use the canonical homepage');
+assert(page?.mainEntity?.['@id'] === PROD + '/#game' && page.mainEntity['@id'] === game?.['@id'], 'WebPage identifies its VideoGame');
+assert(game?.isAccessibleForFree === true && game?.playMode === 'https://schema.org/SinglePlayer', 'Game is described as free and single-player');
 
-// 3. Sitemap contains exactly one production URL & updated lastmod
+// 3. Sitemap lists the two indexable canonical pages
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-assert(locs.length === 1, 'Sitemap declares a single URL');
-assert(locs[0] === PROD + '/', 'Sitemap loc is the production URL');
-assert(/<lastmod>2026-11-27<\/lastmod>/.test(sitemap), 'Sitemap lastmod is updated to 2026-11-27');
+assert(locs.length === 2 && locs.includes(PROD + '/') && locs.includes(PROD + guidePath), 'Sitemap lists only the homepage and guide');
+assert(guide.includes('<link rel="canonical" href="' + PROD + guidePath + '">'), 'Guide has a self-referencing canonical URL');
+assert(html.includes('href="' + guidePath.slice(1) + '"') && guide.includes('href="./"'), 'Homepage and guide link to one another');
 
 // 4. robots.txt advertises the production sitemap
 assert(robots.includes('Sitemap: ' + PROD + '/sitemap.xml'), 'robots.txt points at the production sitemap');
@@ -85,7 +93,9 @@ assert(analyticsJs.includes("typeof window.clarity === 'function'"), 'Clarity cu
 
 // 8. Deployment safety: no root-absolute asset references, declared files exist
 assert(!/(?:href|src)="\//.test(html), 'No root-absolute href/src paths');
-assert(fs.existsSync(path.join(ROOT, 'assets', 'images', 'og-preview.png')), 'og-preview.png exists at the declared path');
+assert(fs.existsSync(path.join(ROOT, previewPath.slice(1))), 'The shared social preview exists at the declared path');
+assert(html.includes('<h1>Escape the Website</h1>') && html.includes('Solve five space puzzles'), 'Static HTML has a title and game summary without JavaScript');
+assert(guide.includes('One browser holds the run') && !/noindex/i.test(guide), 'Indexable guide explains the single-browser setup');
 assert(fs.existsSync(path.join(ROOT, 'assets', 'icons', 'favicon.svg')), 'favicon.svg exists at the declared path');
 
 console.log('==================================================');

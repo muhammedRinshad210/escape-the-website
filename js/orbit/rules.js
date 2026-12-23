@@ -58,7 +58,7 @@
   function fresh(room) {
     switch (room) {
       case 0: return [10, 5, 3, 12, 5, 6, 9, 5, 10];
-      case 1: return [0, 2, 4, 5, 7].reduce(bloom, 511);
+      case 1: return [0, 5, 7].reduce(bloom, 511);
       case 2: {
         const notes = [];
         while (notes.length < 7) {

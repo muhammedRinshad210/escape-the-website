@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const skies = {
-    home: ['#080921','#201343','#763281','#ed5e89','#ffb165','#ff70a2','#251747'],
+    home: ['#00182a','#083450','#117776','#ed5265','#ffd788','#ff6577','#251747'],
     map: ['#030409','#0a0b10','#16181f','#20202a','#363846','#ffffff','#181923'],
     solar: ['#150e22','#481635','#c93d44','#fc772e','#ffdf83','#ffb65d','#481331'],
     flora: ['#031523','#063a44','#0a736d','#60ce96','#e3fb93','#7dffb0','#063738'],
@@ -247,6 +247,25 @@
         ctx.moveTo(w*(.5+Math.cos(a)*d),h*(.5+Math.sin(a)*d));
         ctx.lineTo(w*(.5+Math.cos(a)*d*1.17),h*(.5+Math.sin(a)*d*1.17));
         ctx.strokeStyle=i%3?'#ffdb8477':'#ffeedd88';ctx.stroke();
+      }
+    }
+    // Snow-covered firs along both sides of the landing site.
+    for(const side of [0,1]){
+      for(let i=0;i<5;i++){
+        const trunk=side?w-6-i*9:6+i*9;
+        const foot=h*(.92+i*.018);
+        const height=h*(.22-i*.027);
+        rect(trunk-1,foot-6,3,8,'#553146');
+        for(let tier=0;tier<3;tier++){
+          const tip=foot-height+tier*height*.22;
+          for(let j=0;j<height*.5;j++){
+            const half=j*.33;
+            rect(trunk-half,tip+j,half*2+1,1,j<height*.16?'#e3faff':'#095049');
+          }
+          dot(trunk+(tier%2?2:-2),tip+height*.33,1.5,tier===1?'#ff4561':'#ffe598');
+        }
+        glow(trunk,foot-height,7,'#ffde7788');
+        dot(trunk,foot-height,2,'#ffdc70');
       }
     }
     if(cover){

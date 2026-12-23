@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: #100e24; }
+body { margin: 0; color: #f8f4ff; font: 1.0625rem/1.65 system-ui, sans-serif; }
+main { max-width: 48rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+header, section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #ffffff28; }
+h1, h2 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: .8em 0 .4em; }
+h2 { font-size: 1.55rem; }
+a { color: #ffcb89; text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.brand { font-weight: 700; }
+.play { display: inline-block; background: #ffcb89; color: #20142e; padding: .65rem 1.1rem; border-radius: .6rem; font-weight: 700; }
+li { margin: .6rem 0; }
+dt { font-weight: 700; }
+dd { margin: .2rem 0 1rem; }

@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-F5SSDGO5CT"></script>
   <script>
@@ -23,11 +25,9 @@
     })(window, document, "clarity", "script", "z78i0p5iw7");
   </script>
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ESCAPE THE WEBSITE — An Interactive Web Escape Game</title>
+  <title>Escape the Website | Free Online Escape Room Game</title>
   <meta name="description"
-    content="Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.">
+    content="Play a free online escape room in your browser. Solve five space puzzles, use hints when stuck, and escape. No download or account needed.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#09091c">
   <meta name="google-site-verification" content="IHLIzwNtl0F5s1oQw2sBVoUtSdA8Ous8xC7bWpfHl-s" />
@@ -43,35 +43,69 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ESCAPE THE WEBSITE">
-  <meta property="og:title" content="ESCAPE THE WEBSITE — An Interactive Web Escape Game">
+  <meta property="og:title" content="Escape the Website | Free Online Escape Room Game">
   <meta property="og:description"
-    content="Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.">
+    content="Play a free online escape room in your browser. Solve five space puzzles, use hints when stuck, and escape. No download or account needed.">
   <meta property="og:url" content="https://escape-the-website.onrender.com/">
-  <meta property="og:image" content="https://escape-the-website.onrender.com/assets/images/og-preview.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://escape-the-website.onrender.com/assets/images/orbit-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ESCAPE THE WEBSITE - Interactive Escape Game Preview">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Escape the Website game title beside a ringed planet and a pixel-art astronaut">
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ESCAPE THE WEBSITE — An Interactive Web Escape Game">
+  <meta name="twitter:title" content="Escape the Website | Free Online Escape Room Game">
   <meta name="twitter:description"
-    content="Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.">
-  <meta name="twitter:image" content="https://escape-the-website.onrender.com/assets/images/og-preview.png">
-  <meta name="twitter:image:alt" content="ESCAPE THE WEBSITE - Interactive Escape Game Preview">
+    content="Play a free online escape room in your browser. Solve five space puzzles, use hints when stuck, and escape. No download or account needed.">
+  <meta name="twitter:image" content="https://escape-the-website.onrender.com/assets/images/orbit-preview.jpg">
+  <meta name="twitter:image:alt" content="Escape the Website game title beside a ringed planet and a pixel-art astronaut">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://escape-the-website.onrender.com/#website",
-    "name": "ESCAPE THE WEBSITE",
-    "url": "https://escape-the-website.onrender.com/",
-    "description": "Escape the website in a pixel-art space adventure. Restore five worlds, solve five puzzles and launch your ship home.",
-    "inLanguage": "en"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://escape-the-website.onrender.com/#website",
+        "name": "Escape the Website",
+        "url": "https://escape-the-website.onrender.com/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://escape-the-website.onrender.com/#webpage",
+        "url": "https://escape-the-website.onrender.com/",
+        "name": "Escape the Website | Free Online Escape Room Game",
+        "description": "Play a free online escape room in your browser. Solve five space puzzles, use hints when stuck, and escape. No download or account needed.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://escape-the-website.onrender.com/#website"
+        },
+        "mainEntity": {
+          "@id": "https://escape-the-website.onrender.com/#game"
+        }
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://escape-the-website.onrender.com/#game",
+        "name": "Escape the Website",
+        "url": "https://escape-the-website.onrender.com/",
+        "description": "Play a free online escape room in your browser. Solve five space puzzles, use hints when stuck, and escape. No download or account needed.",
+        "image": "https://escape-the-website.onrender.com/assets/images/orbit-preview.jpg",
+        "genre": [
+          "Escape room",
+          "Puzzle",
+          "Science fiction"
+        ],
+        "gamePlatform": "Web browser",
+        "playMode": "https://schema.org/SinglePlayer",
+        "isAccessibleForFree": true,
+        "inLanguage": "en"
+      }
+    ]
   }
   </script>
 
@@ -85,8 +119,15 @@
     <button id="sound" class="square" data-act="sound" aria-label="Sound"></button>
   </header>
   <main tabindex="-1" aria-label="Escape the Website">
-    <h1>Escape the Website</h1>
-    <noscript>Enable JavaScript to start your journey.</noscript>
+    <section class="intro" id="home-intro">
+      <p class="eyebrow"><i></i> Christmas • Free online escape room</p>
+      <h1>Escape the Website</h1>
+      <p class="hook">Solve five space puzzles to get home for Christmas.</p>
+      <div class="actions" id="home-actions"></div>
+      <button id="christmas" type="button">🎁 Christmas games</button>
+      <a class="guide-link" href="escape-room-for-couples.html">Playing together? Read the screen-share guide</a>
+      <noscript><p>Enable JavaScript to play in your browser. No download or account needed.</p></noscript>
+    </section>
   </main>
   <p hidden id="storage" role="status">Storage unavailable · This run is temporary.</p>
   <dialog id="cover-about" aria-labelledby="topic"></dialog>
@@ -96,10 +137,11 @@
     <p>Undo and reset are free. Each hint costs one star, down to one star. The third hint shows a move.</p>
     <p>Your route saves in this browser. Take your time.</p>
   </template>
-  <script src="js/analytics.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/orbit/rules.js"></script>
-  <script src="js/orbit/art.js"></script>
-  <script src="js/orbit/game.js"></script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/orbit/rules.js"></script>
+  <script defer src="js/orbit/art.js"></script>
+  <script defer src="js/orbit/game.js"></script>
+  <script defer src="js/orbit/christmas.js"></script>
 </body>
 </html>

@@ -35,6 +35,8 @@ h1 { margin:4.5% 0 5%; filter:drop-shadow(0 5px 0 #160d31); }
 h1 svg { display:block; width:100%; margin-bottom:2%; }
 .hook { font-size:clamp(1rem,1.5vw,1.3rem); line-height:1.55; color:#fff7ff; text-shadow:0 1px 6px #100721,0 0 20px #0a0527; }
 .actions { display:flex; justify-content:center; gap:12px; align-items:center; }
+.guide-link { display:inline-block; margin-top:10px; padding:10px 0; color:#fff7ed; text-underline-offset:.2em; text-shadow:0 1px 4px #08091b,0 0 14px #08091b; }
+.guide-link:focus-visible { outline:2px solid white; outline-offset:4px; }
 .intro .actions { margin-top:6%; justify-content:flex-start; flex-wrap:wrap; }
 .intro button { min-height:56px; font-size:1.05rem; padding:0 clamp(16px,2.3vw,38px); }
 .saved,#shared { margin-top:18px; color:white; text-shadow:0 1px 4px black; overflow-wrap:anywhere; }
@@ -203,4 +205,53 @@ h2 { font-size:clamp(1.65rem,4vw,3.6rem); letter-spacing:-.04em; line-height:1.1
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; }
   .launch,.confetti { display:none; }
+}
+#christmas { display:flex; margin:14px 0 0; background:#a71639; border:1px solid #ffdf98; color:white; min-height:44px; font-size:1rem; }
+@media(max-aspect-ratio:19/20){ #christmas { margin-inline:auto; } }
+@media(max-height:480px){ #christmas { margin-top:6px; } .guide-link { font-size:.8rem; margin:0; } }
+.snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.snow i { position:absolute; top:-5px; width:3px; height:3px; border-radius:50%; background:white; opacity:.62; animation:drift linear infinite; }
+@keyframes drift { to { transform:translate(18px,103dvh); } }
+@media(prefers-reduced-motion:reduce){ .snow { display:none; } }
+body[data-view=room] .garden .lit { background:#056044; color:#ffcbc0; }
+.garden .pad.affected { outline:2px dashed #ffe389; outline-offset:-4px; }
+dialog.winter { text-align:center; padding:20px; border-color:#ffda87; background:linear-gradient(#103e42,#09132a); }
+.winter h2 { font-size:1.75rem; }
+.winter button { padding:6px 10px; margin:3px; }
+.winter .choices { display:grid; grid-template-columns:repeat(3,1fr); }
+.winter .choices button { flex-direction:column; background:#721937; font-size:1.1rem; }
+.winter .choices [aria-pressed=true] { background:#166850; outline:2px solid #ffe589; }
+.winter .line { display:flex; justify-content:space-around; font:bold 1.45rem monospace; color:#ffeaa6; }
+.winter .swaps { display:flex; justify-content:center; }
+.winter .swaps button { width:18%; font-size:1.35rem; }
+.winter [role=status] { color:#ffdf85; font-weight:bold; }
+.winter button:disabled { opacity:.55; }
+.winter .trail { display:grid; grid-template-columns:repeat(4,1fr); margin:auto; width:min(100%,280px); }
+.winter .trail button { margin:2px; padding:0; font-size:1.35rem; min-height:44px; }
+.winter .trail button:enabled { background:#145e71; border:2px solid #8affed; box-shadow:inset 0 0 14px #56ece855; }
+.winter:has(.trail) .winter-actions button { padding-inline:4px; font-size:.85rem; margin:2px; }
+.winter-actions { display:flex; justify-content:center; }
+.winter-actions button { padding-inline:8px; }
+@media(max-height:700px), (max-width:400px) {
+  dialog.winter { padding:12px; width:min(94vw,430px); }
+  .winter p { margin:8px 0; font-size:.94rem; }
+  .winter button { min-height:44px; }
+  .winter .choices button { gap:2px; padding:4px; font-size:1rem; }
+  .winter [role=status] { min-height:2.9em; }
+}
+@media(orientation:landscape) and (max-height:480px) {
+  #home-intro { width:min(63vw,480px); padding:6px 0; }
+  #home-intro h1 { width:61%; margin:6px 0; }
+  #home-intro .saved { margin:0; }
+  #home-intro .guide-link { padding:4px 0; }
+  dialog.winter[open]:has(.choices,.swaps,.trail) {
+    display:grid; grid-template-columns:1fr 1.2fr; gap:4px 12px;
+    width:min(95vw,730px); align-items:center;
+  }
+  .winter h2 { font-size:1.35rem; }
+  .winter .choices,.winter .trail { grid-area:1 / 2 / 5 / 3; }
+  .winter .line { grid-area:1 / 2 / 3 / 3; align-self:end; }
+  .winter .swaps { grid-area:3 / 2 / 5 / 3; align-self:start; }
+  .winter p { margin:2px 0; }
+  .winter-actions button { padding-inline:5px; font-size:.9rem; }
 }
