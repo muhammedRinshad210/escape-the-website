@@ -12,13 +12,13 @@
   const titles = ['Solar Relay','Bloom Lab','Echo Vault','Ice Run','Final Orbit'];
   const missions = [
     'Tap tiles to turn the cables. Link IN to OUT.',
-    'Open all nine flowers. Tap to flip a flower and its neighbors in a + shape.',
+    'Open all 9 flowers. Tap a bud to flip it and its neighbors ↑ ↓ ← →.',
     'Play the signal, then copy the flashing pads in order.',
     'Slide to collect both crystals and stop on the striped exit.',
     'Tap the rings to line up all three diamonds at the top.'
   ];
   const stories = [
-    'The crash cut your power. Reconnect the solar relay.',
+    'Christmas Eve. The crash cut your power. Reconnect the solar relay.',
     'Power is back. Wake the oxygen garden so you can breathe.',
     'The garden picked up a transmission. Answer it to find your ship.',
     'Your ship is across the ice. Recover its two fuel crystals.',
@@ -122,7 +122,7 @@
         <span class="place">${number(i+1)} &nbsp;${titles[i]}</span></button>`;
     }).join('');
     screen('map','map',`<section class="atlas"><div><p class="eyebrow">${r} of 5 worlds restored</p>
-      <h2>Escape route</h2></div>
+      <h2>Christmas route</h2></div>
       <div class="route"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${route}</svg>${nodes}</div>
       <div class="brief"><p>${stories[r]}</p>${button('enter',run.moves?'Resume mission':'Enter '+titles[r],'play','primary')}</div></section>`);
   }
@@ -186,7 +186,7 @@
       case 4: return p.filter(v=>v===0).length+' / 3 aligned';
     }
   }
-  const advice=['Power starts at the top left.','Diagonal flowers stay as they are.',
+  const advice=['Power starts at the top left.','Start with the top-left bud.',
     'Sound is optional. Watch the numbers.','Swipe or use arrows. Slide until blocked.','Each turn pulls the ring inside it back one step.'];
   function enter() {
     const r=run.room;
@@ -205,7 +205,7 @@
     const r=run.room, p=run.puzzle;
     $('#board').innerHTML=boards[r](p);
     $('#count').textContent=status();
-    $('#feedback').textContent=message||advice[r];
+    $('#feedback').textContent=message || (r===1 && p!==G.fresh(1) ? 'Open flowers can close again. Try Undo.' : advice[r]);
     $('[data-act="undo"]').disabled=!history.length;
     if(focus!=null) $(`[data-move="${focus}"]`)?.focus({preventScroll:true});
   }
@@ -245,10 +245,10 @@
     const level=Math.min(3,run.hints);
     track('hint_used',{hint_level:level});
     let message=hints[r][level-1];
-    if(level===3) {
+    if(level===3 || r===1) {
       const target=$(`[data-move="${a}"]`);
       target?.classList.add('guide');
-      message=['Turn the marked tile.','Tap the marked flower.', 'Next pad is '+(a+1)+'.',
+      message=['Turn the marked tile.','Tap the marked flower, then check what changed.', 'Next pad is '+(a+1)+'.',
         a<0?'Reset the ice run.':'Slide '+G.dirs[a]+'.','Turn the '+sizes[a]+' ring.'][r];
     }
     $('#feedback').textContent=message;
@@ -279,6 +279,10 @@
       } else msg='Correct. Keep going.';
     } else {
       sound(r===3?'playTerminalScan':'playUiTap');
+      if(r===1){
+        const count = mask => mask.toString(2).split('1').length-1;
+        msg = count(next)>count(prev) ? 'More flowers open! Keep going.' : 'Tap again to reverse this move.';
+      }
       if(r===3 && next[1]!==prev[1]) msg='Crystal secured!';
       else if(r===3 && next[0]===G.dock) msg='Collect both crystals first.';
     }
@@ -329,7 +333,7 @@
       <div class="confetti" aria-hidden="true">${Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${colors[i%5]};animation-delay:${Math.random()*2}s"></i>`).join('')}</div>
       <section class="intro"><p class="eyebrow">All five worlds restored</p>${logo('YOU','ESCAPED!','You escaped!')}
       <div class="stamps">${badges.map((name,i)=>`<span role="img" aria-label="${rewards[i]}, ${run.stars[i]} ${run.stars[i]===1?'star':'stars'}" style="--tone:${colors[i]};--delay:${1.45+i*.13}s">${icon(name)}</span>`).join('')}</div>
-      <p class="hook">The gate opens. You're home.</p>
+      <p class="hook">Home for Christmas. Merry Christmas!</p>
       <p class="score">★ ${total()} / 15 &nbsp; · &nbsp; ${clock()}</p>
       <div class="actions">${button('replay','Play again','play','primary')}${button('share','Share result')}</div>
       <p role="status" id="shared"></p></section>`);

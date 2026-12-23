@@ -206,3 +206,22 @@ h2 { font-size:clamp(1.65rem,4vw,3.6rem); letter-spacing:-.04em; line-height:1.1
   *,*::before,*::after { animation:none!important; transition:none!important; }
   .launch,.confetti { display:none; }
 }
+#christmas { display:flex; margin:14px 0 0; background:#a71639; border:1px solid #ffdf98; color:white; min-height:44px; font-size:1rem; }
+@media(max-aspect-ratio:19/20){ #christmas { margin-inline:auto; } }
+@media(max-height:480px){ #christmas { margin-top:6px; } .guide-link { font-size:.8rem; margin:0; } }
+.snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.snow i { position:absolute; top:-5px; width:3px; height:3px; border-radius:50%; background:white; opacity:.62; animation:drift linear infinite; }
+@keyframes drift { to { transform:translate(18px,103dvh); } }
+@media(prefers-reduced-motion:reduce){ .snow { display:none; } }
+body[data-view=room] .garden .lit { background:#056044; color:#ffcbc0; }
+.garden .pad.affected { outline:2px dashed #ffe389; outline-offset:-4px; }
+dialog.winter { text-align:center; padding:20px; border-color:#ffda87; background:linear-gradient(#103e42,#09132a); }
+.winter h2 { font-size:1.75rem; }
+.winter button { padding:6px 10px; margin:3px; }
+.winter .choices { display:grid; grid-template-columns:repeat(3,1fr); }
+.winter .choices button { flex-direction:column; background:#721937; font-size:1.1rem; }
+.winter .choices [aria-pressed=true] { background:#166850; outline:2px solid #ffe589; }
+.winter .line { display:flex; justify-content:space-around; font:bold 1.45rem monospace; color:#ffeaa6; }
+.winter .swaps { display:flex; justify-content:center; }
+.winter .swaps button { width:18%; font-size:1.35rem; }
+.winter [role=status] { color:#ffdf85; font-weight:bold; }
