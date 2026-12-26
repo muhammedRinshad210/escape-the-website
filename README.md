@@ -1,11 +1,10 @@
 # Escape the Website
 
-Open `index.html` to play the seven-world space adventure. Start on the route map and restore power, oxygen, the signal, fuel, the launch gate, the cocoa supply and the Christmas lights. You can play with touch, mouse or keyboard. Use the arrow keys on ice and keys 1–4 for the signal pads.
+Open `index.html` for the seven-planet 3D puzzle game. Use arrows, WASD, swipes or the on-screen controls. Switch to First person to walk and turn with Q/E or the curved arrows. Each planet has a guide and a hint that takes your current position into account.
 
-- `js/orbit/game.js` handles navigation, hints, controls and progress in `escape_orbit_1`.
-- `js/orbit/rules.js` holds the puzzle rules, state validation and hint solvers. Run `node --test tests/test-orbit.js` to check them.
-- `js/orbit/art.js` draws the scenery and pixel lettering. `css/orbit.css` handles responsive layouts and reduced motion.
-- The game reuses the audio and analytics modules. No build step is needed.
+- `js/planets.js` defines the maps, transitions and route search. Run `node --test tests/test-planets.js` to verify the routes.
+- `js/cosmos.js` projects the 3D geometry onto Canvas. `css/expedition.css` lays out the controls.
+- `js/expedition.js` manages play, analytics, audio and browser progress under `escape_planets_v1`. The earlier Orbit puzzles have their own save format.
 
 ## Earlier Storybook edition
 
